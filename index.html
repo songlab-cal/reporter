@@ -43,7 +43,6 @@ a { color: var(--link); }
   .logo-dark { display: block; }
 }
 p { max-width: 62rem; margin-inline: auto; }
-.links { text-align: center; font-size: 0.95rem; }
 .note { color: var(--muted); font-size: 0.9rem; }
 .controls {
   display: flex;
@@ -55,8 +54,8 @@ p { max-width: 62rem; margin-inline: auto; }
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
 }
-.controls label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.clades { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.45rem; }
+.controls label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: center; }
+.clades { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1rem; margin-top: 0.45rem; }
 .clades label {
   display: inline-flex;
   align-items: center;
@@ -76,7 +75,6 @@ select, input[type="search"] {
   border: 1px solid var(--rule);
   border-radius: 4px;
 }
-#direction { font-size: 0.9rem; color: var(--muted); padding-bottom: 0.5rem; }
 .scroll { overflow-x: auto; margin-top: 0.5rem; }
 table { margin-inline: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
 th, td { padding: 0.35rem 0.55rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
@@ -89,6 +87,7 @@ thead th {
   vertical-align: bottom;
   border-bottom: 2px solid var(--rule);
 }
+thead th[data-task]:not(.model) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
 thead th a { color: inherit; text-decoration: none; }
 thead th a:hover { text-decoration: underline; }
 th.model, td.model {
@@ -101,8 +100,22 @@ th.model, td.model {
 thead th.model { background: var(--head); z-index: 1; }
 tbody tr:hover td { background: var(--hover); }
 tbody tr:hover td.model { background: var(--hover); }
-td.empty { color: var(--muted); }
 td.best { font-weight: 700; }
+.tip {
+  position: fixed;
+  z-index: 5;
+  max-width: 22rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--fg);
+  background: var(--head);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
 #status { margin-top: 1rem; text-align: center; }
 #status code { font-size: 0.85rem; }
 </style>
@@ -112,13 +125,6 @@ td.best { font-weight: 700; }
 
 <img class="logo logo-light" src="docs/assets/reporter-logo.svg" alt="REPORTER" width="570">
 <img class="logo logo-dark" src="docs/assets/reporter-logo-dark.svg" alt="REPORTER" width="570">
-
-<p class="links">
-  <a href="https://openreview.net/forum?id=q1gu1Lfrx0">Paper</a> &middot;
-  <a href="https://doi.org/10.5281/zenodo.20944215">Data</a> &middot;
-  <a href="https://github.com/songlab-cal/reporter">Code</a> &middot;
-  <a href="https://github.com/songlab-cal/reporter/blob/main/leaderboards/README.md">Provenance</a>
-</p>
 
 <div class="controls">
   <div>
@@ -133,7 +139,6 @@ td.best { font-weight: 700; }
     <label for="filter">Filter models</label>
     <input id="filter" type="search" placeholder="name or id" autocomplete="off">
   </div>
-  <div id="direction"></div>
 </div>
 
 <div id="status">
@@ -147,14 +152,7 @@ td.best { font-weight: 700; }
 </div>
 
 <div class="scroll"><table id="board" hidden><thead></thead><tbody></tbody></table></div>
-
-<p class="note" id="caption"></p>
-
-<p class="note">You can click a task column to sort by it, click the model column to sort by name, and click again to reverse. Bold marks the best published value in a column, and the best value among the pretrained models when a baseline holds the overall best. A blank cell has no published value,
-either because the model was not run on that task or because the task defines no such metric, and blanks sort
-last in both directions. Cells show four significant figures, and you can hover for full precision. Task
-headers link to the task list in
-<a href="https://github.com/songlab-cal/reporter/blob/main/docs/reproduce.md#tasks">docs/reproduce.md</a>.</p>
+<div class="tip" id="tip" hidden></div>
 
 <script>
 "use strict";
@@ -173,19 +171,40 @@ const CLADES = [
     "prokaryote_promoter"]}
 ];
 
-const BASELINES = new Set(["from_scratch_baseline", "mlm_baseline", "alphagenome"]);
+const TASK_NOTES = {
+  human_tx_s26_snp: "Transcriptional effects of fine-mapped complex-trait and eQTL variants",
+  human_tx_s26_satmut: "Transcriptional effects of saturation mutagenesis across 128 elements",
+  human_tx_a25: "Transcription driven by ENCODE cCREs in three human cell lines",
+  human_tx_l25: "Transcriptional effects of psychiatric GWAS variants in neural progenitors",
+  human_5utr: "Ribosome loading of native human 5' UTRs and their natural variants",
+  human_splicing: "Exon inclusion of splice-site variants in five human cell lines",
+  human_3utr: "Post-transcriptional effects of human 3' UTR variants across six cell lines",
+  mouse_tx: "Activation and repression by mouse CRX-bound loci and motif perturbations",
+  drosophila_enhancer: "Transcription driven by genome-tiling <em>Drosophila</em> fragments",
+  yeast_promoter: "Transcription driven by native <em>S. cerevisiae</em> promoters across 18 bins",
+  at_promoter_j21: "Transcription driven by native <em>Arabidopsis</em> promoters",
+  sorghum_promoter: "Transcription driven by native sorghum promoters",
+  maize_promoter: "Transcription driven by native maize promoters",
+  at_enhancer: "Activity of accessible regions from <em>Arabidopsis</em>",
+  sorghum_enhancer: "Activity of accessible regions from sorghum",
+  tomato_enhancer: "Activity of accessible regions from tomato",
+  maize_enhancer: "Activity of accessible regions from maize",
+  at_promoter_v24_native: "Transcriptional effects of sequences flanking <em>Arabidopsis</em> core promoters",
+  at_promoter_v24_gatc: "Transcriptional effects of GATC-motif mutations in <em>Arabidopsis</em>",
+  ecoli_promoter_tss: "Transcription driven by candidate <em>E. coli</em> transcription start sites",
+  ecoli_promoter_scanmut: "Transcriptional effects of scanning mutagenesis in <em>E. coli</em> promoters",
+  prokaryote_promoter: "Transcription driven by DNA from 184 prokaryotic genomes in three hosts",
+};
+
+const BASELINE_ORDER = ["from_scratch_baseline", "mlm_baseline", "alphagenome"];
+const BASELINES = new Set(BASELINE_ORDER);
 
 const METRICS = [
-  {key: "r_Global", path: "leaderboards/global.csv", label: "Global correlation", higherIsBetter: true,
-   caption: "Correlation between predicted and measured activity on the test split, averaged across conditions with a Fisher-z mean. Higher is better. Published as r_Global in leaderboards/global.csv."},
-  {key: "r_Variant", path: "leaderboards/variant.csv", label: "Variant correlation", higherIsBetter: true,
-   caption: "Variant-effect correlation, on the tasks that define one. Higher is better. Published as r_Variant in leaderboards/variant.csv."},
-  {key: "r_MeanWindow", path: "leaderboards/window.csv", label: "Window correlation", higherIsBetter: true,
-   caption: "Local-window correlation, on the tasks that define one. Higher is better. Published as r_MeanWindow in leaderboards/window.csv."},
-  {key: "r_CellLine", path: "leaderboards/cell_line.csv", label: "Cell-line correlation", higherIsBetter: true,
-   caption: "Cell-line-specific effect correlation, on the tasks that define one. Higher is better. Published as r_CellLine in leaderboards/cell_line.csv."},
-  {key: "nll_per_read", path: "leaderboards/nll.csv", label: "NLL per read", higherIsBetter: false,
-   caption: "Excess negative log-likelihood per read on the test split: lower is better, the opposite of the correlations above. The across-task spread is roughly 200-fold against 1.25- to 6.3-fold within a task, so compare down a column and not across one. Starred columns are transfer evaluations, where the checkpoint was selected on another task's validation NLL. Published as nll_per_read in leaderboards/nll.csv."}
+  {key: "r_Global", path: "leaderboards/global.csv", label: "Global correlation", higherIsBetter: true},
+  {key: "r_Variant", path: "leaderboards/variant.csv", label: "Variant correlation", higherIsBetter: true},
+  {key: "r_MeanWindow", path: "leaderboards/window.csv", label: "Window correlation", higherIsBetter: true},
+  {key: "r_CellLine", path: "leaderboards/cell_line.csv", label: "Cell-line correlation", higherIsBetter: true},
+  {key: "nll_per_read", path: "leaderboards/nll.csv", label: "NLL per read", higherIsBetter: false}
 ];
 
 const state = {metric: METRICS[0], sortColumn: null, descending: true, rows: [], tasks: [], models: new Map(),
@@ -288,8 +307,13 @@ function sortedRows() {
     });
   }
 
+  const pinned = BASELINE_ORDER
+    .map(function (id) { return rowList.find(function (row) { return row.model === id; }); })
+    .filter(Boolean);
+  const rest = rowList.filter(function (row) { return !BASELINES.has(row.model); });
+
   if (column === null) {
-    return rowList;
+    return pinned.concat(rest);
   }
 
   if (column === "model") {
@@ -299,18 +323,14 @@ function sortedRows() {
       return model ? model.display_name : row.model;
     };
 
-    return rowList.slice().sort(function (a, b) {
-      const order = named(a).localeCompare(named(b));
-
-      return state.descending ? -order : order;
-    });
+    return pinned.concat(rest.slice().sort(function (a, b) { return named(a).localeCompare(named(b)); }));
   }
 
-  return rowList.slice().sort(function (a, b) {
+  return pinned.concat(rest.slice().sort(function (a, b) {
     const order = compareRows(a, b, column);
 
     return order !== 0 ? order : a.model.localeCompare(b.model);
-  });
+  }));
 }
 
 function modelCell(modelId) {
@@ -324,11 +344,36 @@ function modelCell(modelId) {
   return name;
 }
 
+function showTip(task, event) {
+  const note = TASK_NOTES[task];
+  const tip = document.getElementById("tip");
+
+  if (note === undefined) {
+    hideTip();
+
+    return;
+  }
+
+  const transfer = TRANSFER_TASKS.has(task)
+    ? "<br>Transfer task, scored with the checkpoint selected on its source task." : "";
+  const margin = 14;
+  tip.innerHTML = note + transfer;
+  tip.hidden = false;
+
+  const half = tip.offsetWidth / 2;
+  tip.style.left = Math.min(Math.max(event.clientX, half + margin), window.innerWidth - half - margin) + "px";
+  tip.style.top = (event.clientY - margin) + "px";
+}
+
+function hideTip() {
+  document.getElementById("tip").hidden = true;
+}
+
 function render() {
   const table = document.getElementById("board");
   const arrow = state.descending ? " \u25be" : " \u25b4";
   const modelSorted = state.sortColumn === "model" ? arrow : "";
-  const headCells = ['<th class="model" data-task="model" title="Sort by model name">Model' + modelSorted + "</th>"];
+  const headCells = ['<th class="model" data-task="model">Model' + modelSorted + "</th>"];
   const shownTasks = visibleTasks();
   const bestByTask = {};
 
@@ -337,7 +382,7 @@ function render() {
   shownTasks.forEach(function (task) {
     const marked = !state.metric.higherIsBetter && TRANSFER_TASKS.has(task);
     const sorted = state.sortColumn === task ? arrow : "";
-    headCells.push('<th data-task="' + task + '" title="Sort by ' + task + '"><a href="' + TASK_DOC + '">'
+    headCells.push('<th data-task="' + task + '"><a href="' + TASK_DOC + '">'
       + task + (marked ? "*" : "") + "</a>" + sorted + "</th>");
   });
 
@@ -350,7 +395,7 @@ function render() {
       const raw = row[task];
 
       if (raw === "" || raw === undefined) {
-        cells.push('<td class="empty" title="no published value">&middot;</td>');
+        cells.push("<td></td>");
       } else {
         const best = bestByTask[task].has(row.model) ? ' class="best"' : "";
         cells.push("<td" + best + ' title="' + raw + '">' + formatValue(raw) + "</td>");
@@ -363,9 +408,6 @@ function render() {
   table.querySelector("tbody").innerHTML = bodyRows.join("");
   table.hidden = false;
 
-  document.getElementById("direction").textContent = state.metric.higherIsBetter
-    ? "Higher is better" : "Lower is better";
-  document.getElementById("caption").textContent = state.metric.caption;
 
   table.querySelectorAll("thead th[data-task]").forEach(function (cell) {
     cell.addEventListener("click", function (event) {
@@ -373,17 +415,13 @@ function render() {
         return;
       }
 
-      const task = cell.dataset.task;
-
-      if (state.sortColumn === task) {
-        state.descending = !state.descending;
-      } else {
-        state.sortColumn = task;
-        state.descending = task === "model" ? false : state.metric.higherIsBetter;
-      }
-
+      state.sortColumn = cell.dataset.task;
+      state.descending = state.sortColumn !== "model" && state.metric.higherIsBetter;
       render();
     });
+
+    cell.addEventListener("mousemove", function (event) { showTip(cell.dataset.task, event); });
+    cell.addEventListener("mouseleave", hideTip);
   });
 }
 
@@ -400,7 +438,7 @@ async function start() {
   METRICS.forEach(function (metric, index) {
     const option = document.createElement("option");
     option.value = String(index);
-    option.textContent = metric.label + (metric.higherIsBetter ? " (higher is better)" : " (lower is better)");
+    option.textContent = metric.label;
     select.appendChild(option);
   });
 

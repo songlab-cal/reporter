@@ -182,6 +182,24 @@ def test_relative_links_resolve(path):
         assert (path.parent / target.split("#")[0]).exists(), f"{path.name}: broken link {target}"
 
 
+def test_page_describes_every_task_column():
+    """
+    Each task column has the prediction target its header shows on hover
+
+    The page is otherwise wordless, so a missing entry leaves a column with nothing to
+    say what it measures.
+    """
+
+    page = (ROOT / "index.html").read_text()
+    block = re.search(r"const TASK_NOTES = \{(.*?)\n\};", page, re.DOTALL)
+    assert block, "index.html: no TASK_NOTES definition"
+
+    described = re.findall(r"^  (\w+): \"", block.group(1), re.MULTILINE)
+    columns, _ = read_metric_csv("global")
+
+    assert sorted(described) == sorted(columns), "the described tasks are not the leaderboard's columns"
+
+
 def test_page_clades_partition_the_task_columns():
     """
     The page's clade checkboxes cover every task column exactly once
