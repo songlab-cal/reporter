@@ -3,6 +3,7 @@ The documentation stays in step with the configs, links resolve, and the reposit
 carries no images or scheduler-specific material
 """
 
+import csv
 import re
 import subprocess
 from pathlib import Path
@@ -13,7 +14,7 @@ from reporter.cli import list_models
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC_PATHS = [ROOT / "README.md", ROOT / "AGENTS.md", *sorted((ROOT / "docs").glob("*.md")),
-    ROOT / "leaderboards/README.md"]
+    ROOT / "leaderboards/README.md", ROOT / "index.html"]
 IMAGE_SUFFIXES = {".png", ".pdf", ".svg", ".jpg", ".jpeg", ".gif", ".webp"}
 # The rule exists to keep figure images and large binaries out of the tree, not brand
 # assets. The logo is vector text, versioned with the README header that renders it.
@@ -34,6 +35,38 @@ def plain_text(markdown: str) -> str:
     return LINK.sub(r"\1", markdown).replace("*", "").strip()
 
 
+def read_models_csv() -> list[dict[str, str]]:
+    with (ROOT / "leaderboards/models.csv").open() as handle:
+        return list(csv.DictReader(handle))
+
+
+def leaderboard_models() -> list[str]:
+    with (ROOT / "leaderboards/global.csv").open() as handle:
+        return [row["model"] for row in csv.DictReader(handle)]
+
+
+def readme_model_rows() -> dict[str, dict[str, str]]:
+    """ The README's model table keyed by config stem """
+
+    row_dict = {}
+
+    for line in (ROOT / "README.md").read_text().splitlines():
+        match = TABLE_ROW.match(line)
+
+        if match:
+            row_dict[match["model"]] = match.groupdict()
+
+    return row_dict
+
+
+def readme_publication(cell: str) -> str:
+    """ The URL a table cell links to, or the empty string when it is plain text """
+
+    match = re.fullmatch(r"\[[^\]]+\]\(([^)]+)\)", cell.strip())
+
+    return match.group(1) if match else ""
+
+
 def tracked_files() -> list[Path]:
     output = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True)
 
@@ -44,14 +77,7 @@ def tracked_files() -> list[Path]:
 
 
 def test_readme_model_table_matches_the_configs():
-    row_dict = {}
-
-    for line in (ROOT / "README.md").read_text().splitlines():
-        match = TABLE_ROW.match(line)
-
-        if match:
-            row_dict[match["model"]] = match.groupdict()
-
+    row_dict = readme_model_rows()
     listed = {row["model"]: row for row in list_models(ROOT / "configs")}
     assert set(row_dict) == set(listed)
 
@@ -63,9 +89,93 @@ def test_readme_model_table_matches_the_configs():
         assert row["precision"] == listed[model]["precision"]
 
 
+def test_models_csv_covers_the_leaderboard_rows():
+    assert [row["model_id"] for row in read_models_csv()] == leaderboard_models()
+
+
+def test_models_csv_matches_the_readme_model_table():
+    readme_row_dict = readme_model_rows()
+
+    for row in read_models_csv():
+        if row["model_id"] == "mlm_baseline":
+            assert row["display_name"] == "Species-Specific MLM Baseline"
+            assert row["publication"] == ""
+            continue
+
+        readme_row = readme_row_dict[row["model_id"]]
+        assert row["display_name"] == plain_text(readme_row["name"])
+        assert row["publication"] == readme_publication(readme_row["name"])
+
+
+def test_leaderboard_csv_fields_need_no_quoting():
+    """ The page splits CSV lines on commas, which is only sound if no field is quoted """
+
+    for path in sorted((ROOT / "leaderboards").glob("*.csv")):
+        for row in csv.reader(path.read_text().splitlines()):
+            for field in row:
+                assert "," not in field and '"' not in field, f"{path.name}: {field}"
+
+
+def read_metric_csv(name: str) -> tuple[list[str], list[dict[str, str]]]:
+    with (ROOT / f"leaderboards/{name}.csv").open() as handle:
+        reader = csv.DictReader(handle)
+
+        return [column for column in reader.fieldnames if column != "model"], list(reader)
+
+
+def test_nll_table_is_keyed_exactly_like_the_correlations():
+    """
+    Every published metric covers the same model/task pairs
+
+    A blank that drifts between tables either hides a published result or claims one for a
+    pair the release never ran.
+    """
+
+    reference_tasks, reference_rows = read_metric_csv("global")
+    tasks, rows = read_metric_csv("nll")
+
+    assert tasks == reference_tasks
+    assert [row["model"] for row in rows] == [row["model"] for row in reference_rows]
+
+    blank_cells = {(row["model"], task) for row in rows for task in tasks if row[task] == ""}
+    reference_blanks = {(row["model"], task) for row in reference_rows for task in reference_tasks
+        if row[task] == ""}
+    assert blank_cells == reference_blanks
+
+
+def test_leaderboard_readme_cites_the_real_nll_extremes():
+    """ The README names two tasks beside two NLL values; both pairs are in the table """
+
+    text = (ROOT / "leaderboards/README.md").read_text()
+    cited = re.findall(r"\(([\d.]+) on `(\w+)` to ([\d.]+) on `(\w+)`\)", text)
+    assert len(cited) == 1
+
+    low_value, low_task, high_value, high_task = cited[0]
+    tasks, rows = read_metric_csv("nll")
+    cell_list = sorted((float(row[task]), task) for row in rows for task in tasks if row[task] != "")
+
+    assert (round(cell_list[0][0], len(low_value) - 2), cell_list[0][1]) == (float(low_value), low_task)
+    assert (round(cell_list[-1][0], len(high_value) - 2), cell_list[-1][1]) == (float(high_value), high_task)
+
+
+def test_page_fetch_paths_exist():
+    """ Renaming a leaderboard file fails here rather than emptying the page """
+
+    page = (ROOT / "index.html").read_text()
+    path_list = sorted(set(re.findall(r"\"(leaderboards/[\w./-]+\.csv)\"", page)))
+    assert len(path_list) == 6
+
+    for target in path_list:
+        assert (ROOT / target).exists(), f"index.html fetches a missing file: {target}"
+
+
 @pytest.mark.parametrize("path", DOC_PATHS, ids=lambda path: str(path.relative_to(ROOT)))
 def test_relative_links_resolve(path):
-    for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text()):
+    # Attributes built inside a script are JavaScript expressions, not paths
+    text = re.sub(r"<script\b.*?</script>", "", path.read_text(), flags=re.DOTALL)
+    target_list = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r"(?:href|src)=\"([^\"]+)\"", text)
+
+    for target in target_list:
         if target.startswith(("http://", "https://", "#", "mailto:")):
             continue
 

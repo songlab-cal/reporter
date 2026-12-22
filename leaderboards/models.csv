@@ -1,0 +1,28 @@
+model_id,display_name,publication
+from_scratch_baseline,From-Scratch Baseline,
+mlm_baseline,Species-Specific MLM Baseline,
+alphagenome,AlphaGenome,https://doi.org/10.1038/s41586-025-10014-0
+carbon_3b,Carbon-3B,https://doi.org/10.64898/2026.05.22.727119
+carbon_8b,Carbon-8B,https://doi.org/10.64898/2026.05.22.727119
+evo2_1b,Evo 2-1B,https://doi.org/10.1038/s41586-026-10176-5
+evo2_7b_base,Evo 2-7B Base,https://doi.org/10.1038/s41586-026-10176-5
+evo2_7b,Evo 2-7B,https://doi.org/10.1038/s41586-026-10176-5
+ntv3_650m,NTv3-650M,https://doi.org/10.64898/2025.12.22.695963
+ntv3_650m_post,NTv3-650M-Post,https://doi.org/10.64898/2025.12.22.695963
+marindna_m5_1,MarinDNA-m5.1,https://openathena.ai/blog/marin-dna/
+plantcad2_small,PlantCAD2-Small,https://doi.org/10.1101/2025.08.27.672609
+plantcad2_medium,PlantCAD2-Medium,https://doi.org/10.1101/2025.08.27.672609
+plantcad2_large,PlantCAD2-Large,https://doi.org/10.1101/2025.08.27.672609
+dnabert2,DNABERT-2,https://doi.org/10.48550/arXiv.2306.15006
+caduceus_ps,Caduceus-PS,https://doi.org/10.48550/arXiv.2403.03234
+phylogpn,PhyloGPN,https://doi.org/10.1007/978-3-031-90252-9_7
+specieslm_5prime,SpeciesLM 5',https://doi.org/10.1186/s13059-024-03221-x
+argamba_dual,ArGamba-dual,https://openreview.net/forum?id=FOIP4Blm4F
+bigamba_dual,BiGamba-dual,https://openreview.net/forum?id=FOIP4Blm4F
+jepa_dnabert2,JEPA-DNABERT2,https://doi.org/10.48550/arXiv.2602.17162
+jepa_ntv3_100m,JEPA-NTv3-100M,https://doi.org/10.48550/arXiv.2602.17162
+ntv3_8m,NTv3-8M,https://doi.org/10.64898/2025.12.22.695963
+ntv3_100m,NTv3-100M,https://doi.org/10.64898/2025.12.22.695963
+gpn_brassicales,GPN-Brassicales,https://doi.org/10.1073/pnas.2311219120
+glm2_150m,gLM2-150M,https://doi.org/10.1101/2024.08.14.607850
+glm2_650m,gLM2-650M,https://doi.org/10.1101/2024.08.14.607850

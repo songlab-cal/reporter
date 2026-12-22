@@ -1,4 +1,4 @@
-include LICENSE CITATION.cff AGENTS.md .gitignore
+include LICENSE CITATION.cff AGENTS.md .gitignore index.html
 recursive-include configs *.yaml *.json
 recursive-include docs *.md
 recursive-include examples *.py
