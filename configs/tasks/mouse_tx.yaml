@@ -1,0 +1,36 @@
+study_id: friedman_2021
+schema:
+  kind: count
+  variant_metric: variant
+  oligo_length: 164
+  subtasks:
+  - polylinker
+  - rhodopsin
+  input:
+  - polylinker_dna
+  - rho_dna
+  output:
+  - polylinker_rna
+  - rho_rna
+compatible_backbones:
+  from_scratch_baseline: agnostic
+  alphagenome: transfer
+  carbon_3b: agnostic
+  dnabert2: native
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  marindna_m5_1: transfer
+  phylogpn: related
+  jepa_dnabert2: related
+  bigamba_dual: related
+  argamba_dual: related
+  caduceus_ps: related
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_mm39

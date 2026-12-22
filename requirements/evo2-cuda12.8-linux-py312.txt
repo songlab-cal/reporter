@@ -1,0 +1,10 @@
+# Core GPU runtime pins for the Evo 2 environment.
+# Python 3.12. Install torch first, then build the two CUDA extensions with
+# --no-build-isolation, then install Evo and this repository's train extra.
+# See docs/models.md (Evo 2) for the installation order and GPU requirements.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.0+cu128
+flash-attn==2.8.0.post2
+transformer-engine[pytorch]==2.3.0
+evo2==0.6.0
+vtx==1.1.0

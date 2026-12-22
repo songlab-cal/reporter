@@ -1,0 +1,31 @@
+study_id: dealmeida_2022
+schema:
+  kind: count
+  activity_scale: log_ratio_unsmoothed
+  oligo_length: 249
+  subtasks:
+  - developmental
+  - housekeeping
+  input:
+  - s2_dev_dna
+  - s2_hk_dna
+  output:
+  - s2_dev_rna
+  - s2_hk_rna
+compatible_backbones:
+  alphagenome: transfer
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  marindna_m5_1: native
+  jepa_dnabert2: native
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_dm6

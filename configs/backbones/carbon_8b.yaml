@@ -1,0 +1,19 @@
+name: Carbon-8B
+family: carbon
+huggingface_id: HuggingFaceBio/Carbon-8B
+revision: b54f77adc206f9abf315128ebd532922c9f6e3c5
+context_size: 49152
+context_size_multiple: 6
+lora_target_modules:
+- q_proj
+- v_proj
+pad_to_multiple_of: 1
+id: carbon_8b
+training_overrides:
+  batch_size: 8
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: bfloat16

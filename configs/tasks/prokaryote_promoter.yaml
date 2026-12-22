@@ -1,0 +1,34 @@
+study_id: johns_2018
+schema:
+  kind: count
+  oligo_length: 165
+  subtasks:
+  - ecoli
+  - bsub
+  - paer
+  input:
+  - ecoli_dna
+  - bsub_dna
+  - paer_dna
+  output:
+  - ecoli_rna
+  - bsub_rna
+  - paer_rna
+compatible_backbones:
+  glm2_150m: agnostic
+  glm2_650m: agnostic
+  alphagenome: transfer
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  dnabert2: transfer
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  jepa_dnabert2: native
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_mg1655

@@ -1,0 +1,41 @@
+study_id: jores_2026_sl
+schema:
+  kind: count
+  activity_scale: log_ratio_unsmoothed
+  oligo_length: 170
+  subtasks:
+  - cold
+  - dark
+  - light
+  - warm
+  - protoplast
+  input:
+  - cold_dna
+  - dark_dna
+  - light_dna
+  - warm_dna
+  - protoplast_dna
+  output:
+  - cold_rna
+  - dark_rna
+  - light_rna
+  - warm_rna
+  - protoplast_rna
+compatible_backbones:
+  alphagenome: transfer
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  plantcad2_small: native
+  plantcad2_medium: native
+  plantcad2_large: native
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: transfer
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_tair10

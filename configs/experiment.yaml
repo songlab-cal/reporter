@@ -1,0 +1,37 @@
+name: main
+full_evaluation: false
+seed: 42
+deterministic: false
+context:
+  max_context_size: 2048
+  exceptions: {}
+training_set: full
+protocol: lora
+scratch_backbones:
+- from_scratch_baseline
+recovery:
+  max_retries: 1
+  lr: 1.0e-05
+tasks:
+- human_tx_s26_snp
+- human_tx_s26_satmut
+- human_tx_a25
+- human_tx_l25
+- human_5utr
+- human_splicing
+- human_3utr
+- mouse_tx
+- drosophila_enhancer
+- yeast_promoter
+- at_promoter_j21
+- sorghum_promoter
+- maize_promoter
+- at_enhancer
+- sorghum_enhancer
+- tomato_enhancer
+- maize_enhancer
+- at_promoter_v24_native
+- at_promoter_v24_gatc
+- ecoli_promoter_scanmut
+- ecoli_promoter_tss
+- prokaryote_promoter

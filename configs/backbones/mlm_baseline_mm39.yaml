@@ -1,0 +1,15 @@
+name: Mouse MLM Baseline
+family: cnn
+huggingface_id: songlab/mlm-baseline-mm39
+revision: fe619ab4231faa9624bad8ca0756395ec2d336f4
+context_size: 1549
+lora_target_modules: .*\.(filter_conv|gate_conv|layers\.[02])$
+pad_to_multiple_of: 1
+id: mlm_baseline_mm39
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: float32

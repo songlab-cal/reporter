@@ -1,0 +1,7 @@
+score,vep_set,num_models,spearman_rho
+llr,clinvar,14,0.6923076923076923
+llr,traitgym_mendelian,14,0.8197802197802198
+llr,traitgym_complex,14,0.6351648351648352
+cosine,clinvar,19,0.38421052631578945
+cosine,traitgym_mendelian,19,0.519298245614035
+cosine,traitgym_complex,19,0.38947368421052625

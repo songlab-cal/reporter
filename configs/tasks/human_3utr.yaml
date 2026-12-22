@@ -1,0 +1,51 @@
+study_id: griesemer_2021
+drop_cols:
+- hek_pool
+schema:
+  kind: count
+  variant_metric: variant
+  oligo_length: 101
+  subtasks: &id001
+  - gm12878
+  - hek
+  - hepg2
+  - hmec
+  - k562
+  - sknsh
+  input:
+  - dna
+  - hek_dna
+  - dna
+  - dna
+  - dna
+  - dna
+  output:
+  - gm12878_rna
+  - hek_rna
+  - hepg2_rna
+  - hmec_rna
+  - k562_rna
+  - sknsh_rna
+compatible_backbones:
+  from_scratch_baseline: agnostic
+  alphagenome: native
+  carbon_3b: agnostic
+  dnabert2: native
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  marindna_m5_1: native
+  phylogpn: native
+  jepa_dnabert2: native
+  bigamba_dual: native
+  argamba_dual: native
+  caduceus_ps: native
+  evo2_7b: agnostic
+cell_line_cohort: *id001
+species_specific_mlm_backbone: mlm_baseline_hg38

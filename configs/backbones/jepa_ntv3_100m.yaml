@@ -1,0 +1,22 @@
+name: JEPA-NTv3-100M
+family: hf-transformers
+huggingface_id: InstaDeepAI/NTv3_100M_pre
+revision: 5c685dca15891f5c5b80e0c930e23b87a217e441
+state_dict_override:
+  repo: nvidia/NV-JEPA-DNA-NTv3
+  revision: be526df5438b375223017051b1a36d8b9dee2f59
+  file: jepa_dna_ntv3_target.pt
+context_size: 2048
+lora_target_modules:
+- linear
+- fc1
+- fc2
+pad_to_multiple_of: 128
+id: jepa_ntv3_100m
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: bfloat16

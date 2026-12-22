@@ -1,0 +1,47 @@
+seed: 42
+processing_version: global-edit-source-component-cap-v3-complete-20261012
+minimum_training_rows: 64
+minimum_holdout_clusters: 10
+task_holdout_sizes:
+  human_tx_s26_snp: 20000
+  human_tx_a25: 20000
+  human_tx_l25: 5000
+  human_5utr: 5000
+  human_splicing: 20000
+  human_3utr: 5000
+  mouse_tx: 2000
+  drosophila_enhancer: 20000
+  yeast_promoter: 20000
+  at_promoter_j21: 2000
+  sorghum_promoter: 5000
+  maize_promoter: 5000
+  at_enhancer: 20000
+  sorghum_enhancer: 5000
+  tomato_enhancer: 5000
+  maize_enhancer: 20000
+  at_promoter_v24_native: 2000
+  ecoli_promoter_tss: 2000
+  prokaryote_promoter: 5000
+tasks:
+- human_tx_s26_snp
+- human_tx_s26_satmut
+- human_tx_a25
+- human_tx_l25
+- human_5utr
+- human_splicing
+- human_3utr
+- mouse_tx
+- drosophila_enhancer
+- yeast_promoter
+- at_promoter_j21
+- sorghum_promoter
+- maize_promoter
+- at_enhancer
+- sorghum_enhancer
+- tomato_enhancer
+- maize_enhancer
+- at_promoter_v24_native
+- at_promoter_v24_gatc
+- ecoli_promoter_scanmut
+- ecoli_promoter_tss
+- prokaryote_promoter

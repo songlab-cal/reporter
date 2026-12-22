@@ -1,0 +1,18 @@
+name: NTv3-100M
+family: hf-transformers
+huggingface_id: InstaDeepAI/NTv3_100M_pre
+revision: 5c685dca15891f5c5b80e0c930e23b87a217e441
+context_size: 2048
+lora_target_modules:
+- linear
+- fc1
+- fc2
+pad_to_multiple_of: 128
+id: ntv3_100m
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: bfloat16

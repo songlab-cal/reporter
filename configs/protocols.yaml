@@ -1,0 +1,17 @@
+# Adaptation settings; the benchmark uses lora and scratch.
+frozen:
+  name: frozen
+  quantize: false
+  lora_rank: 16
+full:
+  name: full
+  quantize: false
+  lora_rank: 16
+lora:
+  name: lora
+  quantize: false
+  lora_rank: 16
+scratch:
+  name: scratch
+  quantize: false
+  lora_rank: 16

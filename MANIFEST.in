@@ -1,0 +1,10 @@
+include LICENSE CITATION.cff AGENTS.md .gitignore
+recursive-include configs *.yaml *.json
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include requirements *.txt *.in
+recursive-include leaderboards *.csv *.md
+recursive-include licenses *.txt *.md
+recursive-include .github *.yml
+global-exclude __pycache__ *.py[cod]

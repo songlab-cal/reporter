@@ -1,0 +1,22 @@
+name: From-Scratch Baseline
+family: baseline-cnn
+model_dim: 128
+num_stacks: 6
+num_blocks_per_stack: 4
+feedforward_dim: 1024
+kernel_size:
+- 11
+- 5
+- 5
+- 5
+num_input_tokens: 6
+pad_to_multiple_of: 1
+id: from_scratch_baseline
+training_overrides:
+  batch_size: 64
+  full_finetune: true
+  lr: 0.001
+supported_protocols:
+- scratch
+quantization: none
+precision: float32

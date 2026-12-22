@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+
+# Local credentials, for example ZENODO_TOKEN for draft assay downloads.
+.env
+
+# Downloaded inputs and run outputs, populated by `reporter download`, `reporter prepare` and `reporter run`.
+/data/
+/outputs/

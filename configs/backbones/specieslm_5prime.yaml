@@ -1,0 +1,18 @@
+name: SpeciesLM 5'
+family: specieslm
+huggingface_id: gagneurlab/SpeciesLM
+revision: 1052abf26a702a2930311d2ed19157266d321e2d
+species_proxy: kazachstania_africana_cbs_2517_gca_000304475
+context_size: 1003
+lora_target_modules:
+- query
+- value
+pad_to_multiple_of: 1
+id: specieslm_5prime
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: float32

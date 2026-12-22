@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reporter-benchmarks"
+version = "0.1.0"
+description = "REPORTER: sequence-to-function benchmarks for genomic foundation models."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "licenses/README.md", "licenses/*.txt"]
+authors = [
+    { name = "Carlos Albors", email = "cralbors@gmail.com" },
+    { name = "Yufan Cao" },
+    { name = "Jianan Canal Li" },
+    { name = "Fanding Zhou" },
+    { name = "Stephen X. Lu" },
+    { name = "Michael Moubarak" },
+    { name = "Kohei Sanno" },
+    { name = "Chengzhong Ye" },
+    { name = "Kevin Zhu" },
+    { name = "Yun S. Song" },
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyarrow>=15",
+    "pysam>=0.22",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.urls]
+Repository = "https://github.com/songlab-cal/reporter"
+Documentation = "https://github.com/songlab-cal/reporter#readme"
+
+[project.optional-dependencies]
+alphagenome = ["alphagenome-pytorch==0.3.1"]
+cpu = [
+    "torch>=2.5",
+    "transformers>=5.0",
+    "safetensors>=0.7",
+    "scipy>=1.13",
+]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+train = [
+    "torch>=2.5",
+    # transformers 5.x required: the code reads NTv3's `embed_dim` and uses the
+    # 5.x output/config API; 4.x breaks the NTv3 backbone.
+    "transformers>=5.0",
+    "peft>=0.17",
+    "accelerate>=1.0",
+    "bitsandbytes>=0.45",
+    "scipy>=1.13",
+]
+# GPN plant/animal-promoter backbones (songlab), pinned for reproducible installation.
+gpn = [
+    "gpn @ git+https://github.com/songlab-cal/gpn.git@ce8954b6c1c13919001a896d83a58f3f024c4f6f",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["reporter*"]
+
+[project.scripts]
+reporter = "reporter.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "PIE", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+markers = [
+    "slow: marks tests that download large model weights or require GPU (deselect with '-m \"not slow\"')",
+]

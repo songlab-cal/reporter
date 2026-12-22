@@ -1,0 +1,35 @@
+transfer_outputs:
+  lb: lb
+role: transfer
+transfer_source: ecoli_promoter_tss
+transfer_partition_policy: source_test_parent
+study_id: urtecho_2023_scanmut
+schema:
+  kind: count
+  activity_scale: log_ratio_unsmoothed
+  variant_metric: locus
+  oligo_length: 150
+  subtasks:
+  - lb
+  input:
+  - lb_dna
+  output:
+  - lb_rna
+compatible_backbones:
+  glm2_150m: agnostic
+  glm2_650m: agnostic
+  alphagenome: transfer
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  dnabert2: transfer
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  jepa_dnabert2: native
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_mg1655

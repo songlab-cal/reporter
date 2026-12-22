@@ -1,0 +1,16 @@
+name: GPN-Brassicales
+family: gpn
+huggingface_id: songlab/gpn-brassicales
+revision: eb9c35d0d18571abe84390d22e74f2b21d319ce3
+tokenizer_revision: 7181f4c593afe1966b9a26dc8604e4fb88f6eed9
+context_size: 512
+lora_target_modules: .*encoder\.\d+\.(conv\.1|ffn\.0)$
+pad_to_multiple_of: 1
+id: gpn_brassicales
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: bfloat16

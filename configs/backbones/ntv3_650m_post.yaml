@@ -1,0 +1,24 @@
+name: NTv3-650M-Post
+family: hf-transformers
+huggingface_id: InstaDeepAI/NTv3_650M_post
+revision: ad622051abbe9376bdea3f2727863fa559957e9f
+code_repository: InstaDeepAI/ntv3_base_model
+code_revision: 0ecff3637f0d3ba5b686d1095083218157c2ca34
+context_size: 2048
+lora_target_modules:
+- linear
+- fc1
+- fc2
+pad_to_multiple_of: 128
+id: ntv3_650m_post
+training_overrides:
+  batch_size: 64
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+species_conditioning:
+  method: nearest_clade_v1
+  tie_break_order: [human, arabidopsis_thaliana]
+precision: bfloat16

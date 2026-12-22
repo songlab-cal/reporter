@@ -1,0 +1,16 @@
+name: AlphaGenome
+family: alphagenome
+checkpoint_path: data/checkpoints/alphagenome/model_all_folds.safetensors
+# Total input in bp, including the assayed sequence and its genomic flanks.
+context_size: 2048
+lora_target_modules: .*\.(conv1|conv)$
+pad_to_multiple_of: 128
+id: alphagenome
+training_overrides:
+  batch_size: 32
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

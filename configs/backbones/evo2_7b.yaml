@@ -1,0 +1,20 @@
+name: Evo 2-7B
+context_size: 2048
+embedding_dim: 4096
+embedding_layer: blocks.10.mlp.l3
+family: evo2
+huggingface_id: arcinstitute/evo2_7b
+id: evo2_7b
+lora_target_modules: .*blocks\.\d+\.mlp\.(l1|l2|l3)$
+model_name: evo2_7b
+pad_to_multiple_of: 1
+quantization: none
+revision: bda0089f92582d5baabf0f22d9fc85f3588f6b58
+supported_protocols:
+- frozen
+- lora
+- full
+training_overrides:
+  batch_size: 2
+use_fp8_input_projections: false
+precision: bfloat16

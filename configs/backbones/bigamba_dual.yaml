@@ -1,0 +1,15 @@
+name: BiGamba-dual
+family: gamba
+huggingface_id: micanonsens/bigamba-dual-step44000
+revision: 368522e32ac0905fbf5ecd4a3b25f3ac6eb69f44
+context_size: 2048
+lora_target_modules: .*mixer.*\.(in_proj|x_proj|dt_proj|out_proj)$
+pad_to_multiple_of: 1
+id: bigamba_dual
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

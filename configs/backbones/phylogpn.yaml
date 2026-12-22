@@ -1,0 +1,15 @@
+name: PhyloGPN
+family: phylogpn
+huggingface_id: songlab/PhyloGPN
+revision: 3556db4c469e67d25f0f7a0a6653b48be3eebf51
+context_size: 481
+lora_target_modules: .*\.blocks\.\d+\.conv[123]$
+pad_to_multiple_of: 1
+id: phylogpn
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

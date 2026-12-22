@@ -1,0 +1,19 @@
+name: Evo 2-1B
+family: evo2
+huggingface_id: arcinstitute/evo2_1b_base
+revision: 2279e1df422c991037470302360edd40d0d2ea1e
+model_name: evo2_1b_base
+context_size: 2048
+embedding_dim: 1920
+embedding_layer: blocks.12.mlp.l3
+lora_target_modules: .*blocks\.\d+\.mlp\.(l1|l2|l3)$
+pad_to_multiple_of: 1
+id: evo2_1b
+training_overrides:
+  batch_size: 4
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: bfloat16

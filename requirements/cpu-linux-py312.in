@@ -1,0 +1,18 @@
+# Linux x86_64 / Python 3.12. Resolve this input in an empty environment.
+# CPU wheels follow https://pytorch.org/get-started/previous-versions/
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.7.0+cpu
+transformers==5.8.1
+safetensors==0.7.0
+numpy==2.4.4
+pandas==3.0.3
+pyarrow==24.0.0
+pysam==0.24.0
+PyYAML==6.0.3
+scipy==1.17.1
+tqdm==4.67.3
+pytest==9.0.3
+build==1.4.0
+setuptools==81.0.0
+wheel==0.47.0
+matplotlib==3.11.2

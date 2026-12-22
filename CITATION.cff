@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite this software and the original assay/model sources when using REPORTER."
+type: software
+title: "REPORTER: sequence-to-function benchmarks for genomic foundation models"
+authors:
+  - family-names: Albors
+    given-names: Carlos
+  - family-names: Cao
+    given-names: Yufan
+  - family-names: Li
+    given-names: Jianan Canal
+  - family-names: Zhou
+    given-names: Fanding
+  - family-names: Lu
+    given-names: Stephen X.
+  - family-names: Moubarak
+    given-names: Michael
+  - family-names: Sanno
+    given-names: Kohei
+  - family-names: Ye
+    given-names: Chengzhong
+  - family-names: Zhu
+    given-names: Kevin
+  - family-names: Song
+    given-names: Yun S.
+repository-code: "https://github.com/songlab-cal/reporter"
+url: "https://github.com/songlab-cal/reporter"
+license: MIT
+# Add a release version, date, and DOI when the source release is published.

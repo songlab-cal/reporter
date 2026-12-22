@@ -1,0 +1,41 @@
+study_id: deboer_2020_native80
+schema:
+  kind: binned
+  oligo_length: 59
+  bins:
+  - frac0
+  - frac1
+  - frac2
+  - frac3
+  - frac4
+  - frac5
+  - frac6
+  - frac7
+  - frac8
+  - frac9
+  - frac10
+  - frac11
+  - frac12
+  - frac13
+  - frac14
+  - frac15
+  - frac16
+  - frac17
+compatible_backbones:
+  alphagenome: transfer
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  dnabert2: native
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: transfer
+  specieslm_5prime: transfer
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  jepa_dnabert2: native
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_scer

@@ -1,0 +1,15 @@
+name: Human MLM Baseline
+family: cnn
+huggingface_id: songlab/mlm-baseline-hg38
+revision: 82ed0a5a3d406abb2bf77d16600829ce22dbfefb
+context_size: 1549
+lora_target_modules: .*\.(filter_conv|gate_conv|layers\.[02])$
+pad_to_multiple_of: 1
+id: mlm_baseline_hg38
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: float32

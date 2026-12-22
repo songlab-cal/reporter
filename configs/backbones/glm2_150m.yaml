@@ -1,0 +1,28 @@
+name: gLM2-150M
+family: glm2
+id: glm2_150m
+huggingface_id: tattabio/gLM2_150M
+# See glm2_650m.yaml: remote code is pinned by `revision`, not a separate code repo.
+revision: 93c88529115476b27bdd85da14311779114a8a64
+context_size: 2048
+pad_to_multiple_of: 1
+lora_target_modules:
+- wqkv
+- wo
+- w1
+- w2
+- w3
+training_overrides:
+  # Largest microbatch that fits on an A100 at the panel's standard 36 GiB
+  # allocator limit. 8 and above run out of memory; 4 peaks at 33.8 GiB and is
+  # also the fastest of the fitting sizes (14.15 s/update against 15.96 at 1).
+  # grad_accum carries the effective batch of 64, so the optimization is
+  # unchanged. gLM2 is memory-hungry for its size because its modeling code runs
+  # scaled_dot_product_attention over 2,049 float32 positions.
+  batch_size: 4
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

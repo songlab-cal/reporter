@@ -1,0 +1,15 @@
+name: Arabidopsis MLM Baseline
+family: cnn
+huggingface_id: songlab/mlm-baseline-tair10
+revision: fab854dc75234f4d0af505549fe0db8036c550cb
+context_size: 1549
+lora_target_modules: .*\.(filter_conv|gate_conv|layers\.[02])$
+pad_to_multiple_of: 1
+id: mlm_baseline_tair10
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: float32

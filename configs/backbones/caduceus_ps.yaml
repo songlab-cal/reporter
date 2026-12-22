@@ -1,0 +1,16 @@
+name: Caduceus-PS
+family: caduceus
+huggingface_id: kuleshov-group/caduceus-ps_seqlen-1k_d_model-118_n_layer-4_lr-8e-3
+revision: 51d88e326c0fadb0dcc63efdd7345119ce672ce5
+trust_remote_code: true
+context_size: 1024
+lora_target_modules: .*mixer.*\.(in_proj|x_proj|dt_proj|out_proj)$
+pad_to_multiple_of: 1
+id: caduceus_ps
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

@@ -1,0 +1,266 @@
+reference_genomes:
+  hg38: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+  hg19: https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.fa.gz
+  mm10: https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/mm10.fa.gz
+zenodo:
+  record_id: '20944215'
+  base_url: https://zenodo.org
+  is_draft: false
+  concept_doi: 10.5281/zenodo.20944214
+  version_doi: 10.5281/zenodo.20944215
+  files:
+    README.md:
+      md5: 3b03ec7547beceb76e2d6d1ddbf58bae
+      size_bytes: 44966
+    at_enhancer.parquet:
+      study: jores_2026_at
+      md5: caba88c5f8b7d751cc7226185bb53d93
+      size_bytes: 12080697
+    at_promoter_j21.parquet:
+      study: jores_2021_at
+      md5: 4e88509ef4cf9fdb4042bdaf2f7b8a3d
+      size_bytes: 1561941
+    at_promoter_v24_gatc.parquet:
+      study: voichek_2024_op2
+      md5: 8b983b715c97bc407ae780ba9419d0a7
+      size_bytes: 264695
+    at_promoter_v24_native.parquet:
+      study: voichek_2024_op1
+      md5: b55beda6b8e266f0cf6bf669f90230d1
+      size_bytes: 1154565
+    download_genomes.py:
+      md5: 5e55483fd72e4d98437f31b0aa4307f7
+      size_bytes: 6000
+    drosophila_enhancer.parquet:
+      study: dealmeida_2022
+      md5: a791018ca5a06cece37dfac0fac2e794
+      size_bytes: 35310947
+    ecoli_promoter_scanmut.parquet:
+      study: urtecho_2023_scanmut
+      md5: 67b0b767674f36c36d0a129c100863a3
+      size_bytes: 2022356
+    ecoli_promoter_tss.parquet:
+      study: urtecho_2023_tss
+      md5: b08c4e789c3b2e9ad53cee4991b6c3b8
+      size_bytes: 1436468
+    fetch_johns_genomes.sh:
+      md5: 0fe8ee6dda0423305656701218dff6b6
+      size_bytes: 1772
+    genomes.tar.gz:
+      md5: 8f52b30fae6416b5f5b0a92be43da102
+      size_bytes: 2263215476
+    human_3utr.parquet:
+      study: griesemer_2021
+      md5: 20a2f3b0feda7266e02dcb7d44a447dc
+      size_bytes: 1254363
+    human_5utr.parquet:
+      study: sample_2019
+      md5: f7b590abb94fc62f86be700267b39978
+      size_bytes: 1117560
+    human_splicing.parquet:
+      study: koplik_2025
+      md5: 080724cc017e11d09c69b8c7cea0a770
+      size_bytes: 1418074
+    human_tx_a25.parquet:
+      study: agarwal_2025
+      md5: a110f43f8957574dd691672a669d3b16
+      size_bytes: 34374494
+    human_tx_l25.parquet:
+      study: lee_2025
+      md5: 93a378f767db8e2bf8f0b3fbb2059727
+      size_bytes: 1349426
+    human_tx_s26_satmut.parquet:
+      study: siraj_2026_satmut
+      md5: 2db85952e7857a517b71f4a9dd699a7d
+      size_bytes: 5596152
+    human_tx_s26_snp.parquet:
+      study: siraj_2026_snp
+      md5: 6917450de8224f9614a5ff27adf5395e
+      size_bytes: 79075271
+    johns_contigs.txt:
+      md5: 5322b834d07651e3f7386af21e8845db
+      size_bytes: 2700
+    maize_enhancer.parquet:
+      study: jores_2026_zm
+      md5: 5a05141fa88239c5cdec736ea4bf148a
+      size_bytes: 10406372
+    maize_promoter.parquet:
+      study: jores_2021_zm
+      md5: 73fb4ac289399c12dd880b95c8a6be6c
+      size_bytes: 2997633
+    manifest.json:
+      md5: 9622830d3c2642ecd653cc2cba2d79ef
+      size_bytes: 2128753
+    mouse_tx.parquet:
+      study: friedman_2021
+      md5: 73bc7d97e61965bdb445061e38247ea6
+      size_bytes: 632508
+    prokaryote_promoter.parquet:
+      study: johns_2018
+      md5: cf675aac413162855ba0e100d868fd97
+      size_bytes: 2290861
+    splits.tar.gz:
+      md5: 0667115aab60d4c7dbd5ce37ce917021
+      size_bytes: 124777888
+    splits.tar.json:
+      md5: 77198b06033de579fa793a6e37041ec2
+      size_bytes: 2822
+    sorghum_enhancer.parquet:
+      study: jores_2026_sb
+      md5: d379f989cf270bac393b96c61eeac46a
+      size_bytes: 7461161
+    sorghum_promoter.parquet:
+      study: jores_2021_sb
+      md5: 8c2132b7eaa4f4a6bf176073b55c7e7d
+      size_bytes: 2359416
+    task_names.tsv:
+      md5: 0d8208db7239756880d1510bca0ec7bd
+      size_bytes: 1244
+    tomato_enhancer.parquet:
+      study: jores_2026_sl
+      md5: d5f4e24b4543c1878c3d1e1dd1477380
+      size_bytes: 4736281
+    yeast_promoter.parquet:
+      study: deboer_2020_native80
+      md5: 8fe97428350522a83c0e03542d476135
+      size_bytes: 4282037
+studies:
+  agarwal_2025:
+    study_id: agarwal_2025
+    file: human_tx_a25.parquet
+    sha256: 910db877dfc17d20b01ad4725258e4927410310617e3ef860b09859bbdef39bc
+    size_bytes: 34374494
+    cluster_column: cluster70
+  dealmeida_2022:
+    study_id: dealmeida_2022
+    file: drosophila_enhancer.parquet
+    sha256: 1ed41f67cf1c295b6ddb5782f9bda20384929e0570b739ecbb95867b47e27865
+    size_bytes: 35310947
+    cluster_column: cluster60
+  deboer_2020_native80:
+    study_id: deboer_2020_native80
+    file: yeast_promoter.parquet
+    sha256: 2cf025a34e93b0a0cc622f6d2fe1dd699a6a9408957760b5efe868974da3e644
+    size_bytes: 4282037
+    cluster_column: cluster70
+  friedman_2021:
+    study_id: friedman_2021
+    file: mouse_tx.parquet
+    sha256: 3d13e1bd75b19ed827000962ee5b42610e09c361cf8c1ef5add3f58ee61db416
+    size_bytes: 632508
+    cluster_column: cluster60
+  griesemer_2021:
+    study_id: griesemer_2021
+    file: human_3utr.parquet
+    sha256: 950d77d681c1ce5e73126e18f404694e1f4ae03de15b7f066b0935ce22dff2d6
+    size_bytes: 1254363
+    cluster_column: cluster75
+  johns_2018:
+    study_id: johns_2018
+    file: prokaryote_promoter.parquet
+    sha256: c1481ce68979d714291e193ff644c35bce618fe59302e6ebebd62000812efcdf
+    size_bytes: 2290861
+    cluster_column: cluster65
+  jores_2021_at:
+    study_id: jores_2021_at
+    file: at_promoter_j21.parquet
+    sha256: 4caa4560ec959d7387855d64bf48d6bb7472dc3f40691a9251e1f40adba39556
+    size_bytes: 1561941
+    cluster_column: cluster60
+  jores_2021_sb:
+    study_id: jores_2021_sb
+    file: sorghum_promoter.parquet
+    sha256: 33813948b06369c3f47f1117ab1c4e43100d6cfe62ef7ae809ce774574826379
+    size_bytes: 2359416
+    cluster_column: cluster65
+  jores_2021_zm:
+    study_id: jores_2021_zm
+    file: maize_promoter.parquet
+    sha256: 1d7e58679d3ccb06eda59f7c6c9f0d39d003e6e9a569cda81a41b7dd00afdf5b
+    size_bytes: 2997633
+    cluster_column: cluster60
+  jores_2026_at:
+    study_id: jores_2026_at
+    file: at_enhancer.parquet
+    sha256: 83734bad2d26bdea9f1f6350f852068c5a6abcdc8123c56735ed8c35ee1fbfaa
+    size_bytes: 12080697
+    cluster_column: cluster60
+  jores_2026_sb:
+    study_id: jores_2026_sb
+    file: sorghum_enhancer.parquet
+    sha256: 2686ef796c0c414e3588a32f5a0535d44282dc0b9ffcac4b12ee5c4db0fe9d99
+    size_bytes: 7461161
+    cluster_column: cluster60
+  jores_2026_sl:
+    study_id: jores_2026_sl
+    file: tomato_enhancer.parquet
+    sha256: c38cdc5dc91704cb66525e1879cd8128cd7681c843084cd619ff9d4dd2619e66
+    size_bytes: 4736281
+    cluster_column: cluster65
+  jores_2026_zm:
+    study_id: jores_2026_zm
+    file: maize_enhancer.parquet
+    sha256: e28d829c178096e5f2345524e82fe29eb6c184b3bca8d8f72bf09f18dc3ebf57
+    size_bytes: 10406372
+    cluster_column: cluster60
+  koplik_2025:
+    study_id: koplik_2025
+    file: human_splicing.parquet
+    sha256: 01851f3814145644505976478293d9d14b5bb46a8eb70f9eee493d628d485dc3
+    size_bytes: 1418074
+    cluster_column: cluster60
+  lee_2025:
+    study_id: lee_2025
+    file: human_tx_l25.parquet
+    sha256: 9d1ad1a623217d2f5205305842e1496817b23554b2a267cb83fc19ff32bc96a2
+    size_bytes: 1349426
+    cluster_column: cluster85
+  sample_2019:
+    study_id: sample_2019
+    file: human_5utr.parquet
+    group_column: null
+    sha256: 3783d2ef8df7f3aaee881091a378a49ab231f3db62ae80695cc432f0b809b8c9
+    size_bytes: 1117560
+    cluster_column: cluster75
+  siraj_2026_satmut:
+    study_id: siraj_2026_satmut
+    file: human_tx_s26_satmut.parquet
+    cluster_pool: siraj_2026
+    sha256: 8febc89eeadce8f14fa20895b64231c19844c6d919a6754b1aadacb4a9620977
+    size_bytes: 5596152
+    cluster_column: cluster85
+  siraj_2026_snp:
+    study_id: siraj_2026_snp
+    file: human_tx_s26_snp.parquet
+    cluster_pool: siraj_2026
+    sha256: 8dd9b2c557f59229a301624493ac03bb9db9dda50ba883525df62cad6f0733eb
+    size_bytes: 79075271
+    cluster_column: cluster85
+  urtecho_2023_scanmut:
+    study_id: urtecho_2023_scanmut
+    cluster_pool: urtecho_2023
+    file: ecoli_promoter_scanmut.parquet
+    sha256: ca6ab78668f49bc931851961c798fbaeb008549deafe94909d3d6b6c9a98561a
+    size_bytes: 2022356
+    cluster_column: cluster60
+  urtecho_2023_tss:
+    study_id: urtecho_2023_tss
+    cluster_pool: urtecho_2023
+    file: ecoli_promoter_tss.parquet
+    sha256: 421557d807c4272ea4edb277d585ff08b1ca60addc40bb61d66562a754cbbd80
+    size_bytes: 1436468
+    cluster_column: cluster60
+  voichek_2024_op1:
+    study_id: voichek_2024_op1
+    cluster_pool: voichek_2024
+    file: at_promoter_v24_native.parquet
+    sha256: af602da9732c85d300d39788b056664d5229eb8c145bd887800b345c195b4d95
+    size_bytes: 1154565
+    cluster_column: cluster65
+  voichek_2024_op2:
+    study_id: voichek_2024_op2
+    cluster_pool: voichek_2024
+    file: at_promoter_v24_gatc.parquet
+    sha256: f1ee65447c41014baa3dc186c8e8857bb94249e29f03fdb761527f2f58693854
+    size_bytes: 264695
+    cluster_column: cluster65

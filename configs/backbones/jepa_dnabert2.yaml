@@ -1,0 +1,17 @@
+name: JEPA-DNABERT2
+id: jepa_dnabert2
+family: jepa_dnabert2
+huggingface_id: zhihan1996/DNABERT-2-117M
+revision: 7bce263b15377fc15361f52cfab88f8b586abda0
+state_dict_override:
+  repo: nvidia/NV-JEPA-DNA-DNABERT2
+  revision: 77aafcf92a35a6fdfcf598f33733cd02ae737888
+  file: jepa_dna_dnabert2_target.pt
+context_size: 2048
+pad_to_multiple_of: 1
+lora_target_modules: [Wqkv, dense, gated_layers, wo]
+training_overrides:
+  batch_size: 8
+supported_protocols: [frozen, lora, full]
+quantization: none
+precision: float32

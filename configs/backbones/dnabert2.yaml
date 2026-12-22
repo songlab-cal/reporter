@@ -1,0 +1,20 @@
+name: DNABERT-2
+family: dnabert2
+id: dnabert2
+huggingface_id: zhihan1996/DNABERT-2-117M
+revision: 7bce263b15377fc15361f52cfab88f8b586abda0
+context_size: 2048
+pad_to_multiple_of: 1
+lora_target_modules:
+- Wqkv
+- dense
+- gated_layers
+- wo
+training_overrides:
+  batch_size: 8
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

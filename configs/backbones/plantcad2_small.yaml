@@ -1,0 +1,16 @@
+name: PlantCAD2-Small
+family: caduceus
+huggingface_id: kuleshov-group/PlantCAD2-Small-l24-d0768
+revision: f756c255cb76e9f538c3acec04acf4214ed03fb3
+trust_remote_code: true
+context_size: 8192
+lora_target_modules: .*mixer.*\.(in_proj|x_proj|dt_proj|out_proj)$
+pad_to_multiple_of: 1
+id: plantcad2_small
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: bfloat16

@@ -1,0 +1,15 @@
+name: ArGamba-dual
+family: argamba
+huggingface_id: micanonsens/argamba-dual-step44000
+revision: 65fea3156b81822d805cca4e4e8eef0e5e71dd02
+context_size: 2048
+lora_target_modules: .*(mamba\.(in_proj|x_proj|dt_proj|out_proj)|self_attn\.(q_proj|k_proj|v_proj|o_proj))$
+pad_to_multiple_of: 8
+id: argamba_dual
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

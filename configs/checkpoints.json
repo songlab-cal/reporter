@@ -1,0 +1,16 @@
+{
+  "format": "reporter-local-assets-v1",
+  "models": {
+    "alphagenome": {
+      "repository": "gtca/alphagenome_pytorch",
+      "revision": "b01c0ffa73e07c053491f3b5ea8bcf67d93b9920",
+      "filename": "model_all_folds.safetensors",
+      "destination": "checkpoints/alphagenome/model_all_folds.safetensors",
+      "sha256": "8c1cde573ba9f462e8aa91fd9c6e13ea6bd004857c429932d6c64db386e13595",
+      "size_bytes": 920635044,
+      "runtime": "alphagenome-pytorch==0.3.1",
+      "terms_url": "https://deepmind.google.com/science/alphagenome/model-terms",
+      "verification": "Local checkpoint matches the public repository's LFS SHA-256 and size."
+    }
+  }
+}

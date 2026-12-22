@@ -1,0 +1,19 @@
+name: PlantCAD2-Large
+family: caduceus
+huggingface_id: kuleshov-group/PlantCAD2-Large-l48-d1536
+revision: f08004be336c6e1e25cb04b7a8920bf71da5358b
+trust_remote_code: true
+context_size: 8192
+lora_target_modules: .*mixer.*\.(in_proj|x_proj|dt_proj|out_proj)$
+pad_to_multiple_of: 1
+id: plantcad2_large
+training_overrides:
+  # Largest fitting microbatch at the main benchmark context; accumulate 32.
+  batch_size: 2
+  save_steps: 500
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: bfloat16

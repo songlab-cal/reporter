@@ -1,0 +1,17 @@
+# Leaderboards
+
+There are 391 model/task results from 457 runs, covering all 22 tasks and 27 models. The 385 results for the 25 models in Figure 2 and its supplementary expansion are the paper's final numbers, snapshotted on 2026-11-17 from dataset `ceca021e768b87c725652f95a2458804dd39f0191a0b94d952c0b17a77d032eb` (split seed 42). Blank cells are tasks a model was not run on.
+
+| File | Contents |
+| --- | --- |
+| [global.csv](global.csv) | `r_Global` per model and task |
+| [variant.csv](variant.csv) | `r_Variant` |
+| [window.csv](window.csv) | `r_MeanWindow` |
+| [cell_line.csv](cell_line.csv) | `r_CellLine` |
+| [figure2a_points.csv](figure2a_points.csv) | `r_Global` per model and task with its seeds, run IDs and the build it came from; the rows whose `source_figure` is `paper_figure2_20261114` are the ones plotted in Figure 2A |
+| [vep/plotted_values.csv](vep/plotted_values.csv) | Figure 3: each model's zero-shot variant-effect prediction (ClinVar, TraitGym Mendelian and Complex) and its balanced Human and Mouse gain over the From-Scratch Baseline |
+| [vep/panel_statistics.csv](vep/panel_statistics.csv) | Figure 3: Spearman correlation across models for each panel |
+
+AlphaGenome, the From-Scratch Baseline and the MLM baselines (`mlm_baseline`, one row for the six species-specific models) average training seeds 42 and 43 with a Fisher-z mean. All other models use seed 42. The six gLM2 results were produced later, in December 2026, from dataset `ddcf6d49c271ae52049ed8632af0d6ad2e26445f380e98daa0bef9ef36800e7f`, which differs from the snapshot above in `human_3utr` alone -- a task neither gLM2 model is run on, so their three tasks are byte-identical across the two. `human_3utr` uses the corrected Griesemer table, which keeps only reference-background variant pairs.
+
+Figure 3 scores zero-shot variant effects with the likelihood ratio of the reference and alternate alleles (14 models) or with the cosine distance between their embeddings, averaged over both strands (19 models). ClinVar is scored by AUROC (chance 0.5) and TraitGym by AUPRC (chance 0.1).

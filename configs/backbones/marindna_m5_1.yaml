@@ -1,0 +1,18 @@
+name: MarinDNA-m5.1
+family: marindna
+huggingface_id: marin-dna/marin-dna-exp135-m5.1
+revision: a73a5dcfb3d64b8941e7e7596c6e88ef77db3e7a
+context_size: 255
+embedding_dim: 1920
+lora_target_modules:
+- q_proj
+- v_proj
+pad_to_multiple_of: 1
+id: marindna_m5_1
+training_overrides: {}
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

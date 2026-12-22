@@ -1,0 +1,40 @@
+study_id: agarwal_2025
+schema:
+  kind: count
+  activity_scale: log_ratio_unsmoothed
+  oligo_length: 200
+  subtasks: &id001
+  - hepg2
+  - k562
+  - wtc11
+  input:
+  - hepg2_dna
+  - k562_dna
+  - wtc11_dna
+  output:
+  - hepg2_rna
+  - k562_rna
+  - wtc11_rna
+compatible_backbones:
+  alphagenome: native
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  dnabert2: native
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  marindna_m5_1: native
+  phylogpn: native
+  jepa_dnabert2: native
+  bigamba_dual: native
+  argamba_dual: native
+  caduceus_ps: native
+  evo2_7b: agnostic
+cell_line_cohort: *id001
+species_specific_mlm_backbone: mlm_baseline_hg38

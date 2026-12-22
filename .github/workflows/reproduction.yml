@@ -1,0 +1,39 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HOME: /tmp/reporter-empty-hf-cache
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the locked CPU environment and the package
+        run: |
+          python -m pip install -r requirements/cpu-linux-py312.lock.txt
+          python -m pip install --no-deps -e .
+          python -m pip check
+          reporter --help
+          reporter list models --json > /dev/null
+      - name: Tests
+        # These files need the GPU environment (peft) or optional model runtimes.
+        run: >-
+          python -m pytest -q tests
+          --ignore=tests/test_alphagenome.py --ignore=tests/test_caduceus_lora.py
+          --ignore=tests/test_carbon_loading.py --ignore=tests/test_evo2_reproduction.py
+          --ignore=tests/test_models.py --ignore=tests/test_ntv3_species.py
+          --ignore=tests/test_training_unit.py
+      - name: Examples outside the checkout
+        run: |
+          cp examples/{quickstart,custom_model}.py "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          python quickstart.py --output quickstart
+          python custom_model.py --output custom-model

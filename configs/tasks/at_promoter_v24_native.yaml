@@ -1,0 +1,82 @@
+study_id: voichek_2024_op1
+schema:
+  kind: count
+  activity_scale: log_ratio_unsmoothed
+  oligo_length: 160
+  subtasks:
+  - at_35s_up
+  - nb_35s_up
+  - zm_35s_up
+  - sl_35s_up
+  - at_35s_down
+  - nb_35s_down
+  - zm_35s_down
+  - sl_35s_down
+  - at_ptrp1_up
+  - nb_ptrp1_up
+  - zm_ptrp1_up
+  - sl_ptrp1_up
+  - at_ptrp1_down
+  - nb_ptrp1_down
+  - zm_ptrp1_down
+  - sl_ptrp1_down
+  - at_ptrp1_down_5eu
+  - at_ptrp1_down_total
+  input:
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  - dna
+  output:
+  - at_35s_up_rna
+  - nb_35s_up_rna
+  - zm_35s_up_rna
+  - sl_35s_up_rna
+  - at_35s_down_rna
+  - nb_35s_down_rna
+  - zm_35s_down_rna
+  - sl_35s_down_rna
+  - at_ptrp1_up_rna
+  - nb_ptrp1_up_rna
+  - zm_ptrp1_up_rna
+  - sl_ptrp1_up_rna
+  - at_ptrp1_down_rna
+  - nb_ptrp1_down_rna
+  - zm_ptrp1_down_rna
+  - sl_ptrp1_down_rna
+  - at_ptrp1_down_5eu_rna
+  - at_ptrp1_down_total_rna
+compatible_backbones:
+  alphagenome: transfer
+  from_scratch_baseline: agnostic
+  carbon_3b: agnostic
+  plantcad2_small: native
+  plantcad2_medium: native
+  plantcad2_large: native
+  species_specific_mlm_baseline: native
+  ntv3_650m: agnostic
+  gpn_brassicales: native
+  ntv3_8m: agnostic
+  ntv3_100m: agnostic
+  jepa_ntv3_100m: agnostic
+  ntv3_650m_post: agnostic
+  evo2_1b: agnostic
+  evo2_7b_base: agnostic
+  carbon_8b: agnostic
+  jepa_dnabert2: native
+  evo2_7b: agnostic
+species_specific_mlm_backbone: mlm_baseline_tair10

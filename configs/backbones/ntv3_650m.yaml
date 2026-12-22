@@ -1,0 +1,21 @@
+name: NTv3-650M
+family: hf-transformers
+huggingface_id: InstaDeepAI/NTv3_650M_pre
+revision: 5e6050bed864a5a8fb32481096bf555495316b31
+code_repository: InstaDeepAI/ntv3_base_model
+code_revision: 0ecff3637f0d3ba5b686d1095083218157c2ca34
+context_size: 2048
+lora_target_modules:
+- linear
+- fc1
+- fc2
+pad_to_multiple_of: 128
+id: ntv3_650m
+training_overrides:
+  batch_size: 64
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: bfloat16

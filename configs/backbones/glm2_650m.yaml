@@ -1,0 +1,28 @@
+name: gLM2-650M
+family: glm2
+id: glm2_650m
+huggingface_id: tattabio/gLM2_650M
+# gLM2 ships configuration_glm2.py, modeling_glm2.py and glm_tokenizer.py inside the
+# model repo itself, so `revision` pins the trust_remote_code payload too. There is
+# deliberately no `code_repository`/`code_revision` pair as ntv3 needs.
+revision: 3c4037ae578193e1c012732e28ef24a54cdb15e5
+context_size: 2048
+pad_to_multiple_of: 1
+lora_target_modules:
+- wqkv
+- wo
+- w1
+- w2
+- w3
+training_overrides:
+  # Measured on an A100 at the panel's standard 36 GiB allocator limit: 1 is the
+  # only microbatch that fits, at 45.79 s per update. The 8 first guessed here
+  # ran out of memory even with all 79 GiB of an A100 available. grad_accum 64
+  # carries the effective batch of 64.
+  batch_size: 1
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: none
+precision: float32

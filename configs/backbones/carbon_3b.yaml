@@ -1,0 +1,20 @@
+name: Carbon-3B
+family: carbon
+huggingface_id: HuggingFaceBio/Carbon-3B
+revision: 95c3c68fc77fdf70b1582031bacf9d7753f72cf2
+context_size: 49152
+context_size_multiple: 6
+lora_target_modules:
+- q_proj
+- v_proj
+pad_to_multiple_of: 1
+id: carbon_3b
+training_overrides:
+  # Largest fitting microbatch at the main benchmark context.
+  batch_size: 16
+supported_protocols:
+- frozen
+- lora
+- full
+quantization: nf4
+precision: bfloat16
