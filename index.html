@@ -42,19 +42,31 @@ a { color: var(--link); }
   .logo-light { display: none; }
   .logo-dark { display: block; }
 }
-p { max-width: 62rem; }
-p.lede { font-size: 1.05rem; }
+p { max-width: 62rem; margin-inline: auto; }
+.links { text-align: center; font-size: 0.95rem; }
 .note { color: var(--muted); font-size: 0.9rem; }
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
   align-items: flex-end;
+  justify-content: center;
   margin: 1.75rem 0 0.75rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
 }
 .controls label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.clades { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.45rem; }
+.clades label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--fg);
+  cursor: pointer;
+}
 select, input[type="search"] {
   margin-top: 0.3rem;
   padding: 0.4rem 0.5rem;
@@ -66,7 +78,7 @@ select, input[type="search"] {
 }
 #direction { font-size: 0.9rem; color: var(--muted); padding-bottom: 0.5rem; }
 .scroll { overflow-x: auto; margin-top: 0.5rem; }
-table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
+table { margin-inline: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
 th, td { padding: 0.35rem 0.55rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
 thead th {
   position: sticky;
@@ -90,8 +102,8 @@ thead th.model { background: var(--head); z-index: 1; }
 tbody tr:hover td { background: var(--hover); }
 tbody tr:hover td.model { background: var(--hover); }
 td.empty { color: var(--muted); }
-.best { font-weight: 700; }
-#status { margin-top: 1rem; }
+td.best { font-weight: 700; }
+#status { margin-top: 1rem; text-align: center; }
 #status code { font-size: 0.85rem; }
 </style>
 </head>
@@ -101,22 +113,21 @@ td.empty { color: var(--muted); }
 <img class="logo logo-light" src="docs/assets/reporter-logo.svg" alt="REPORTER" width="570">
 <img class="logo logo-dark" src="docs/assets/reporter-logo-dark.svg" alt="REPORTER" width="570">
 
-<p class="lede">REPORTER is a benchmark of 22 transfer-learning tasks built from data sourced from 14 published
-massively parallel reporter assay (MPRA) studies. It measures how well pretrained genomic sequence models transfer
-to predicting the regulatory activity of DNA sequences from human, mouse, fly, yeast, plants and bacteria.</p>
-
-<p>The paper is on <a href="https://openreview.net/forum?id=q1gu1Lfrx0">OpenReview</a>, the assay tables, partition
-manifests and reference genomes are on Zenodo
-(<a href="https://doi.org/10.5281/zenodo.20944215">10.5281/zenodo.20944215</a>), and the code is on
-<a href="https://github.com/songlab-cal/reporter">GitHub</a>. This page renders the tables in
-<a href="https://github.com/songlab-cal/reporter/blob/main/leaderboards/README.md"><code>leaderboards/</code></a>,
-which records where each number came from, how seeds were averaged and which results are the paper's final
-values.</p>
+<p class="links">
+  <a href="https://openreview.net/forum?id=q1gu1Lfrx0">Paper</a> &middot;
+  <a href="https://doi.org/10.5281/zenodo.20944215">Data</a> &middot;
+  <a href="https://github.com/songlab-cal/reporter">Code</a> &middot;
+  <a href="https://github.com/songlab-cal/reporter/blob/main/leaderboards/README.md">Provenance</a>
+</p>
 
 <div class="controls">
   <div>
     <label for="metric">Metric</label>
     <select id="metric"></select>
+  </div>
+  <div>
+    <label>Tasks</label>
+    <div class="clades" id="clades"></div>
   </div>
   <div>
     <label for="filter">Filter models</label>
@@ -139,9 +150,9 @@ values.</p>
 
 <p class="note" id="caption"></p>
 
-<p class="note">Click a column to sort by it; click again to reverse. A blank cell has no published value,
+<p class="note">You can click a task column to sort by it, click the model column to sort by name, and click again to reverse. Bold marks the best published value in a column, and the best value among the pretrained models when a baseline holds the overall best. A blank cell has no published value,
 either because the model was not run on that task or because the task defines no such metric, and blanks sort
-last in both directions. Cells show four significant figures; hover for full precision. Task
+last in both directions. Cells show four significant figures, and you can hover for full precision. Task
 headers link to the task list in
 <a href="https://github.com/songlab-cal/reporter/blob/main/docs/reproduce.md#tasks">docs/reproduce.md</a>.</p>
 
@@ -151,20 +162,73 @@ headers link to the task list in
 const TASK_DOC = "https://github.com/songlab-cal/reporter/blob/main/docs/reproduce.md#tasks";
 const TRANSFER_TASKS = new Set(["human_tx_s26_satmut", "at_promoter_v24_gatc", "ecoli_promoter_scanmut"]);
 
-const METRICS = [
-  {key: "r_Global", path: "leaderboards/global.csv", label: "r_Global", higherIsBetter: true,
-   caption: "Correlation between predicted and measured activity on the test split, averaged across conditions with a Fisher-z mean. Higher is better."},
-  {key: "r_Variant", path: "leaderboards/variant.csv", label: "r_Variant", higherIsBetter: true,
-   caption: "Variant-effect correlation, on the tasks that define one. Higher is better."},
-  {key: "r_MeanWindow", path: "leaderboards/window.csv", label: "r_MeanWindow", higherIsBetter: true,
-   caption: "Local-window correlation, on the tasks that define one. Higher is better."},
-  {key: "r_CellLine", path: "leaderboards/cell_line.csv", label: "r_CellLine", higherIsBetter: true,
-   caption: "Cell-line-specific effect correlation, on the tasks that define one. Higher is better."},
-  {key: "nll_per_read", path: "leaderboards/nll.csv", label: "nll_per_read", higherIsBetter: false,
-   caption: "Excess negative log-likelihood per read on the test split: lower is better, the opposite of the correlations above. The across-task spread is roughly 200-fold against 1.25- to 6.3-fold within a task, so compare down a column and not across one. Starred columns are transfer evaluations, where the checkpoint was selected on another task's validation NLL."}
+const CLADES = [
+  {key: "mammal", label: "Human and mouse", tasks: ["human_tx_s26_snp", "human_tx_s26_satmut", "human_tx_a25",
+    "human_tx_l25", "human_5utr", "human_splicing", "human_3utr", "mouse_tx"]},
+  {key: "fly", label: "<em>Drosophila</em>", tasks: ["drosophila_enhancer"]},
+  {key: "yeast", label: "Yeast", tasks: ["yeast_promoter"]},
+  {key: "plant", label: "Plants", tasks: ["at_promoter_j21", "sorghum_promoter", "maize_promoter", "at_enhancer",
+    "sorghum_enhancer", "tomato_enhancer", "maize_enhancer", "at_promoter_v24_native", "at_promoter_v24_gatc"]},
+  {key: "prokaryote", label: "Prokaryotes", tasks: ["ecoli_promoter_tss", "ecoli_promoter_scanmut",
+    "prokaryote_promoter"]}
 ];
 
-const state = {metric: METRICS[0], sortColumn: null, descending: true, rows: [], tasks: [], models: new Map()};
+const BASELINES = new Set(["from_scratch_baseline", "mlm_baseline", "alphagenome"]);
+
+const METRICS = [
+  {key: "r_Global", path: "leaderboards/global.csv", label: "Global correlation", higherIsBetter: true,
+   caption: "Correlation between predicted and measured activity on the test split, averaged across conditions with a Fisher-z mean. Higher is better. Published as r_Global in leaderboards/global.csv."},
+  {key: "r_Variant", path: "leaderboards/variant.csv", label: "Variant correlation", higherIsBetter: true,
+   caption: "Variant-effect correlation, on the tasks that define one. Higher is better. Published as r_Variant in leaderboards/variant.csv."},
+  {key: "r_MeanWindow", path: "leaderboards/window.csv", label: "Window correlation", higherIsBetter: true,
+   caption: "Local-window correlation, on the tasks that define one. Higher is better. Published as r_MeanWindow in leaderboards/window.csv."},
+  {key: "r_CellLine", path: "leaderboards/cell_line.csv", label: "Cell-line correlation", higherIsBetter: true,
+   caption: "Cell-line-specific effect correlation, on the tasks that define one. Higher is better. Published as r_CellLine in leaderboards/cell_line.csv."},
+  {key: "nll_per_read", path: "leaderboards/nll.csv", label: "NLL per read", higherIsBetter: false,
+   caption: "Excess negative log-likelihood per read on the test split: lower is better, the opposite of the correlations above. The across-task spread is roughly 200-fold against 1.25- to 6.3-fold within a task, so compare down a column and not across one. Starred columns are transfer evaluations, where the checkpoint was selected on another task's validation NLL. Published as nll_per_read in leaderboards/nll.csv."}
+];
+
+const state = {metric: METRICS[0], sortColumn: null, descending: true, rows: [], tasks: [], models: new Map(),
+  clades: new Set(CLADES.map(function (clade) { return clade.key; }))};
+
+function visibleTasks() {
+  const shown = new Set();
+
+  CLADES.forEach(function (clade) {
+    if (state.clades.has(clade.key)) {
+      clade.tasks.forEach(function (task) { shown.add(task); });
+    }
+  });
+
+  return state.tasks.filter(function (task) { return shown.has(task); });
+}
+
+function bestModels(task) {
+  const better = function (candidate, incumbent) {
+    return state.metric.higherIsBetter ? candidate > incumbent : candidate < incumbent;
+  };
+  const winner = function (rowList) {
+    let best = null;
+
+    rowList.forEach(function (row) {
+      const value = row[task];
+
+      if (value !== "" && value !== undefined && (best === null || better(Number(value), Number(best[task])))) {
+        best = row;
+      }
+    });
+
+    return best;
+  };
+  const marked = new Set();
+  const overall = winner(state.rows);
+  const glm = winner(state.rows.filter(function (row) { return !BASELINES.has(row.model); }));
+
+  if (overall) { marked.add(overall.model); }
+  if (glm) { marked.add(glm.model); }
+
+  return marked;
+}
 
 function parseCsv(text) {
   const lineList = text.trim().split("\n");
@@ -228,6 +292,20 @@ function sortedRows() {
     return rowList;
   }
 
+  if (column === "model") {
+    const named = function (row) {
+      const model = state.models.get(row.model);
+
+      return model ? model.display_name : row.model;
+    };
+
+    return rowList.slice().sort(function (a, b) {
+      const order = named(a).localeCompare(named(b));
+
+      return state.descending ? -order : order;
+    });
+  }
+
   return rowList.slice().sort(function (a, b) {
     const order = compareRows(a, b, column);
 
@@ -249,9 +327,14 @@ function modelCell(modelId) {
 function render() {
   const table = document.getElementById("board");
   const arrow = state.descending ? " \u25be" : " \u25b4";
-  const headCells = ['<th class="model">Model</th>'];
+  const modelSorted = state.sortColumn === "model" ? arrow : "";
+  const headCells = ['<th class="model" data-task="model" title="Sort by model name">Model' + modelSorted + "</th>"];
+  const shownTasks = visibleTasks();
+  const bestByTask = {};
 
-  state.tasks.forEach(function (task) {
+  shownTasks.forEach(function (task) { bestByTask[task] = bestModels(task); });
+
+  shownTasks.forEach(function (task) {
     const marked = !state.metric.higherIsBetter && TRANSFER_TASKS.has(task);
     const sorted = state.sortColumn === task ? arrow : "";
     headCells.push('<th data-task="' + task + '" title="Sort by ' + task + '"><a href="' + TASK_DOC + '">'
@@ -263,13 +346,14 @@ function render() {
   const bodyRows = sortedRows().map(function (row) {
     const cells = ['<td class="model">' + modelCell(row.model) + "</td>"];
 
-    state.tasks.forEach(function (task) {
+    shownTasks.forEach(function (task) {
       const raw = row[task];
 
       if (raw === "" || raw === undefined) {
         cells.push('<td class="empty" title="no published value">&middot;</td>');
       } else {
-        cells.push('<td title="' + raw + '">' + formatValue(raw) + "</td>");
+        const best = bestByTask[task].has(row.model) ? ' class="best"' : "";
+        cells.push("<td" + best + ' title="' + raw + '">' + formatValue(raw) + "</td>");
       }
     });
 
@@ -295,7 +379,7 @@ function render() {
         state.descending = !state.descending;
       } else {
         state.sortColumn = task;
-        state.descending = state.metric.higherIsBetter;
+        state.descending = task === "model" ? false : state.metric.higherIsBetter;
       }
 
       render();
@@ -318,6 +402,33 @@ async function start() {
     option.value = String(index);
     option.textContent = metric.label + (metric.higherIsBetter ? " (higher is better)" : " (lower is better)");
     select.appendChild(option);
+  });
+
+  const clades = document.getElementById("clades");
+  CLADES.forEach(function (clade) {
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = true;
+    box.id = "clade-" + clade.key;
+
+    box.addEventListener("change", function () {
+      if (box.checked) {
+        state.clades.add(clade.key);
+      } else {
+        state.clades.delete(clade.key);
+      }
+
+      render();
+    });
+
+    const name = document.createElement("span");
+    name.innerHTML = clade.label;
+
+    const wrapper = document.createElement("label");
+    wrapper.htmlFor = box.id;
+    wrapper.appendChild(box);
+    wrapper.appendChild(name);
+    clades.appendChild(wrapper);
   });
 
   const modelRows = await fetchCsv("leaderboards/models.csv");

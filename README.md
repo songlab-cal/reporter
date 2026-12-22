@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-REPORTER is a benchmark of 22 transfer-learning tasks built from data sourced from 14 published massively parallel reporter assay (MPRA) studies. It measures how well pretrained genomic sequence models transfer to predicting the regulatory activity of DNA sequences from human, mouse, fly, yeast, plants and bacteria.
+REPORTER is a benchmark of 22 transfer-learning tasks built from data sourced from 14 published massively parallel reporter assay (MPRA) studies. It measures how well pretrained genomic sequence models transfer to predicting the regulatory activity of DNA sequences from human, mouse, fly, yeast, plants and bacteria. You can browse the results at [songlab-cal.github.io/reporter](https://songlab-cal.github.io/reporter/).
 
 This repository contains the data pipeline, the training and evaluation protocol, and the adaptation protocols we used for the paper. Each implementation is our adapter for one model family: it loads the pinned checkpoint, tokenizes the input, extracts per-nucleotide embeddings and attaches LoRA parameters. Each model's config pins the exact checkpoint revision and records the precision the paper used. These adaptation protocols are our own and not the model authors' reference code.
 
@@ -59,7 +59,7 @@ Model-specific setup, such as Evo 2's separate environment and AlphaGenome's che
 
 ## Installation
 
-Python 3.12 on Linux x86_64. For pretrained models, use a CUDA 12.6 GPU environment:
+REPORTER needs Python 3.12 on Linux x86_64, and the pretrained models need a CUDA 12.6 GPU environment. The following commands create one.
 
 ```bash
 python3.12 -m venv .venv
@@ -70,7 +70,7 @@ python -m pip install --no-deps -e .
 
 Without a GPU, install `requirements/cpu-linux-py312.lock.txt` instead. That is enough for the From-Scratch Baseline, the examples and the tests. On other platforms or CUDA versions, install a matching PyTorch build and then `pip install -e '.[train]'`.
 
-Check the install offline. This trains a tiny model on synthetic data on the CPU in under a minute:
+The following command checks the install offline. It trains a tiny model on synthetic data on the CPU in under a minute.
 
 ```bash
 python examples/quickstart.py --output /tmp/reporter-quickstart
@@ -87,7 +87,7 @@ reporter run --task human_tx_a25 --model ntv3_100m           # the full paper pr
 reporter results                               # table of every finished run
 ```
 
-A run trains on the task's training split, selects the checkpoint on validation, scores the test split and scores any paired transfer task. It prints a JSON summary and writes it to `outputs/summaries/<task>/<model>/seed-<seed>.json`. Running the same command again reuses a finished result or resumes an unfinished one. Use `reporter list tasks` to see each task and its eligible models, and `reporter download genomes --list` for the reference genomes.
+A run trains on the task's training split, selects the checkpoint on validation, scores the test split and scores any paired transfer task. It prints a JSON summary and writes it to `outputs/summaries/<task>/<model>/seed-<seed>.json`. Running the same command again reuses a finished result or resumes an unfinished one. You can see each task and its eligible models with `reporter list tasks`, and the reference genomes with `reporter download genomes --list`.
 
 ## Hardware requirements
 
@@ -101,16 +101,38 @@ Pretrained models need a GPU, and the largest need a high-memory data-center GPU
 
 ## Evaluation results
 
-Browse the results at **[songlab-cal.github.io/reporter](https://songlab-cal.github.io/reporter/)**, which renders every model and task for each metric, sortable by column and filterable by model. The page reads the published tables directly, so it always shows what this repository holds.
+You can sort by any column and filter by model in the [results browser](https://songlab-cal.github.io/reporter/), which renders every model and task for each metric. It reads the published tables directly, so it always shows what this repository holds.
 
-Those tables are in [leaderboards/](leaderboards/), one CSV per metric: `r_Global`, `r_Variant`, `r_MeanWindow`, `r_CellLine` and `nll_per_read`, with the run IDs, the seed and provenance notes in [leaderboards/README.md](leaderboards/README.md). To reproduce the whole benchmark, see [docs/reproduce.md](docs/reproduce.md). It covers every task, the seeds, the split and transfer protocol, the training recipe, the metrics and the output layout.
+Those tables are in [leaderboards/](leaderboards/), one CSV per metric: $r_{\mathsf{Global}}$, $r_{\mathsf{Variant}}$, $r_{\mathsf{MeanWindow}}$, $r_{\mathsf{CellLine}}$ and `nll_per_read`, with the run IDs, the seed and provenance notes in [leaderboards/README.md](leaderboards/README.md). To reproduce the whole benchmark, see [docs/reproduce.md](docs/reproduce.md). It covers every task, the seeds, the split and transfer protocol, the training recipe, the metrics and the output layout.
 
 ## For coding agents
 
-[AGENTS.md](AGENTS.md) describes the layout, the commands, which settings must not change, and how to run the tests. Every command is non-interactive, and `reporter list ... --json`, `reporter run` and `reporter results --json` print JSON.
+The layout, the commands, which settings must not change and how to run the tests are all in [AGENTS.md](AGENTS.md). Every command is non-interactive, and `reporter list ... --json`, `reporter run` and `reporter results --json` print JSON.
 
 ## Citation and license
 
-Cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the dataset ([10.5281/zenodo.20944215](https://doi.org/10.5281/zenodo.20944215)), along with the original studies and models you use. Software metadata is in [CITATION.cff](CITATION.cff). REPORTER is [MIT-licensed](LICENSE). [Third-party notices](licenses/README.md) cover bundled code. Data and pretrained weights keep their providers' terms.
+Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the dataset ([10.5281/zenodo.20944215](https://doi.org/10.5281/zenodo.20944215)), along with the original studies and models you use.
+
+```bibtex
+@inproceedings{albors2027reporter,
+  title     = {{REPORTER} Benchmarks Genomic Representations against Regulatory Activity Experiments},
+  author    = {Albors, Carlos and Cao, Yufan and Li, Jianan Canal and Zhou, Fanding and Lu, Stephen X. and
+               Moubarak, Michael and Sanno, Kohei and Ye, Chengzhong and Zhu, Kevin and Song, Yun S.},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=q1gu1Lfrx0}
+}
+
+@dataset{albors2026reporterdatasets,
+  title     = {{REPORTER} Datasets},
+  author    = {Albors, Carlos and Cao, Yufan and Li, Jianan Canal and Zhou, Fanding and Lu, Stephen Zhewen and
+               Moubarak, Michael and Sanno, Kohei and Ye, Chengzhong and Zhu, Kevin and Song, Yun S.},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.20944215},
+  url       = {https://doi.org/10.5281/zenodo.20944215}
+}
+``` Software metadata is in [CITATION.cff](CITATION.cff). REPORTER is [MIT-licensed](LICENSE), and bundled code is covered by the [third-party notices](licenses/README.md). Data and pretrained weights keep their providers' terms.
 
 Authors: Carlos Albors, Yufan Cao, Jianan Canal Li, Fanding Zhou, Stephen X. Lu, Michael Moubarak, Kohei Sanno, Chengzhong Ye, Kevin Zhu and Yun S. Song.

@@ -82,7 +82,7 @@ The test split is never read until the validation-selected checkpoint is final. 
 
 ## Metrics
 
-The metric `r_Global` is the correlation between predicted and measured activity on the test split, averaged across conditions with a Fisher-z mean. The metrics `r_Variant` and `r_MeanWindow` score variant effects and local windows on tasks that define them, and `r_CellLine` scores cell-line-specific effects. The metric `nll_per_read` is the excess negative log-likelihood per read, the model's negative log-likelihood minus that of the saturated fit, macro-averaged over a task's subtasks rather than pooled across them. Lower is better. The definitions are in [metrics.py](../reporter/metrics.py), [scoring.py](../reporter/experiments/scoring.py) and [cell_line.py](../reporter/cell_line.py).
+The metric $r_{\mathsf{Global}}$ is the correlation between predicted and measured activity on the test split, averaged across conditions with a Fisher-z mean. The metrics $r_{\mathsf{Variant}}$ and $r_{\mathsf{MeanWindow}}$ score variant effects and local windows on tasks that define them, and $r_{\mathsf{CellLine}}$ scores cell-line-specific effects. The metric `nll_per_read` is the excess negative log-likelihood per read, the model's negative log-likelihood minus that of the saturated fit, macro-averaged over a task's subtasks rather than pooled across them. Lower is better. The definitions are in [metrics.py](../reporter/metrics.py), [scoring.py](../reporter/experiments/scoring.py) and [cell_line.py](../reporter/cell_line.py).
 
 ## Outputs
 

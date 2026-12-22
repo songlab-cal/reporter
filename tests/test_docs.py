@@ -182,6 +182,27 @@ def test_relative_links_resolve(path):
         assert (path.parent / target.split("#")[0]).exists(), f"{path.name}: broken link {target}"
 
 
+def test_page_clades_partition_the_task_columns():
+    """
+    The page's clade checkboxes cover every task column exactly once
+
+    A task renamed in the leaderboards but not in the page would otherwise vanish from
+    the table, since a column outside every clade is never shown.
+    """
+
+    page = (ROOT / "index.html").read_text()
+    block = re.search(r"const CLADES = \[(.*?)\n\];", page, re.DOTALL)
+    assert block, "index.html: no CLADES definition"
+
+    grouped = [re.findall(r'"([a-z0-9_]+)"', entry)
+        for entry in re.findall(r"tasks: \[(.*?)\]", block.group(1), re.DOTALL)]
+    listed = [task for group in grouped for task in group]
+    columns, _ = read_metric_csv("global")
+
+    assert sorted(listed) == sorted(columns), "clade task lists do not match the leaderboard columns"
+    assert len(listed) == len(set(listed)), "a task appears in more than one clade"
+
+
 def test_no_images_in_the_repository():
     assert not [path for path in tracked_files()
         if path.suffix.lower() in IMAGE_SUFFIXES

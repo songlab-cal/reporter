@@ -6,7 +6,7 @@ Every model in the [README table](../README.md#models) is the implementation we 
 
 Weights download through the Hugging Face cache on first use (`HF_HOME` or `HF_HUB_CACHE`). Once everything is cached, `HF_HUB_OFFLINE=1` prevents network access. Some providers require an account, accepting access terms and a token (`hf auth login`). This applies to the NTv3 and JEPA-NTv3 checkpoints, and access to the MLM baseline checkpoints may need to be granted. Weight licenses come from each provider.
 
-All models except the From-Scratch Baseline read genomic flanks around each assayed sequence. Download the task's reference genomes with `reporter download genomes --genome <name>`, or omit `--genome` to fetch all 283 FASTAs (13 GiB, with about 25 GiB of working space).
+All models except the From-Scratch Baseline read genomic flanks around each assayed sequence. You can download the task's reference genomes with `reporter download genomes --genome <name>`, or omit `--genome` to fetch all 283 FASTAs (13 GiB, with about 25 GiB of working space).
 
 ## Extra runtimes
 
@@ -59,7 +59,7 @@ The rule uses NCBI Taxonomy lineages. Human and *Arabidopsis* are the declared t
    reporter run --configs my_configs --task human_tx_a25 --model my_model
    ```
 
-The template `examples/custom_model.py` calls `validate_model` from [validation.py](../reporter/experiments/validation.py), which checks gradients, mask alignment, finite outputs and checkpoint reload on a small sample. Use it on your adapter before a full run.
+The template `examples/custom_model.py` calls `validate_model` from [validation.py](../reporter/experiments/validation.py), which checks gradients, mask alignment, finite outputs and checkpoint reload on a small sample. You can run it on your adapter before a full run.
 
 <details>
 <summary>Adapter interface</summary>
