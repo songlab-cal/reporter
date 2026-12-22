@@ -101,7 +101,9 @@ Pretrained models need a GPU, and the largest need a high-memory data-center GPU
 
 ## Evaluation results
 
-[leaderboards/](leaderboards/) holds the paper's results as CSV tables, one per metric. To reproduce the whole benchmark, see [docs/reproduce.md](docs/reproduce.md). It covers every task, the seeds, the split and transfer protocol, the training recipe, the metrics and the output layout.
+Browse the results at **[songlab-cal.github.io/reporter](https://songlab-cal.github.io/reporter/)**, which renders every model and task for each metric, sortable by column and filterable by model. The page reads the published tables directly, so it always shows what this repository holds.
+
+Those tables are in [leaderboards/](leaderboards/), one CSV per metric: `r_Global`, `r_Variant`, `r_MeanWindow`, `r_CellLine` and `nll_per_read`, with the run IDs, the seed and provenance notes in [leaderboards/README.md](leaderboards/README.md). To reproduce the whole benchmark, see [docs/reproduce.md](docs/reproduce.md). It covers every task, the seeds, the split and transfer protocol, the training recipe, the metrics and the output layout.
 
 ## For coding agents
 
