@@ -29,14 +29,14 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  padding: 2rem 1.25rem 4rem;
+  padding: 2.5rem 1.5rem 5rem;
   background: var(--bg);
   color: var(--fg);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 main { max-width: 1400px; margin: 0 auto; }
 a { color: var(--link); }
-.logo { display: block; margin: 0 auto 1.5rem; max-width: 420px; width: 70%; }
+.logo { display: block; margin: 0 auto 2.5rem; max-width: 420px; width: 70%; }
 .logo-dark { display: none; }
 @media (prefers-color-scheme: dark) {
   .logo-light { display: none; }
@@ -47,15 +47,16 @@ p { max-width: 62rem; margin-inline: auto; }
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 1.5rem;
+  gap: 1.25rem 2.25rem;
   align-items: flex-end;
   justify-content: center;
-  margin: 1.75rem 0 0.75rem;
-  padding-top: 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 .controls label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: center; }
-.clades { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1rem; margin-top: 0.45rem; }
+.clades { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; margin-top: 0.5rem; }
 .clades label {
   display: inline-flex;
   align-items: center;
@@ -75,9 +76,9 @@ select, input[type="search"] {
   border: 1px solid var(--rule);
   border-radius: 4px;
 }
-.scroll { overflow-x: auto; margin-top: 0.5rem; }
+.scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
 table { margin-inline: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
-th, td { padding: 0.35rem 0.55rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
 thead th {
   position: sticky;
   top: 0;
@@ -88,8 +89,6 @@ thead th {
   border-bottom: 2px solid var(--rule);
 }
 thead th[data-task]:not(.model) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
-thead th a { color: inherit; text-decoration: none; }
-thead th a:hover { text-decoration: underline; }
 th.model, td.model {
   position: sticky;
   left: 0;
@@ -132,12 +131,12 @@ td.best { font-weight: 700; }
     <select id="metric"></select>
   </div>
   <div>
-    <label>Tasks</label>
+    <label>Task categories</label>
     <div class="clades" id="clades"></div>
   </div>
   <div>
     <label for="filter">Filter models</label>
-    <input id="filter" type="search" placeholder="name or id" autocomplete="off">
+    <input id="filter" type="search" placeholder="Name or ID" autocomplete="off">
   </div>
 </div>
 
@@ -157,7 +156,6 @@ td.best { font-weight: 700; }
 <script>
 "use strict";
 
-const TASK_DOC = "https://github.com/songlab-cal/reporter/blob/main/docs/reproduce.md#tasks";
 const TRANSFER_TASKS = new Set(["human_tx_s26_satmut", "at_promoter_v24_gatc", "ecoli_promoter_scanmut"]);
 
 const CLADES = [
@@ -172,28 +170,34 @@ const CLADES = [
 ];
 
 const TASK_NOTES = {
-  human_tx_s26_snp: "Transcriptional effects of fine-mapped complex-trait and eQTL variants",
-  human_tx_s26_satmut: "Transcriptional effects of saturation mutagenesis across 128 elements",
-  human_tx_a25: "Transcription driven by ENCODE cCREs in three human cell lines",
-  human_tx_l25: "Transcriptional effects of psychiatric GWAS variants in neural progenitors",
-  human_5utr: "Ribosome loading of native human 5' UTRs and their natural variants",
-  human_splicing: "Exon inclusion of splice-site variants in five human cell lines",
-  human_3utr: "Post-transcriptional effects of human 3' UTR variants across six cell lines",
-  mouse_tx: "Activation and repression by mouse CRX-bound loci and motif perturbations",
-  drosophila_enhancer: "Transcription driven by genome-tiling <em>Drosophila</em> fragments",
-  yeast_promoter: "Transcription driven by native <em>S. cerevisiae</em> promoters across 18 bins",
-  at_promoter_j21: "Transcription driven by native <em>Arabidopsis</em> promoters",
-  sorghum_promoter: "Transcription driven by native sorghum promoters",
-  maize_promoter: "Transcription driven by native maize promoters",
-  at_enhancer: "Activity of accessible regions from <em>Arabidopsis</em>",
-  sorghum_enhancer: "Activity of accessible regions from sorghum",
-  tomato_enhancer: "Activity of accessible regions from tomato",
-  maize_enhancer: "Activity of accessible regions from maize",
-  at_promoter_v24_native: "Transcriptional effects of sequences flanking <em>Arabidopsis</em> core promoters",
-  at_promoter_v24_gatc: "Transcriptional effects of GATC-motif mutations in <em>Arabidopsis</em>",
-  ecoli_promoter_tss: "Transcription driven by candidate <em>E. coli</em> transcription start sites",
-  ecoli_promoter_scanmut: "Transcriptional effects of scanning mutagenesis in <em>E. coli</em> promoters",
-  prokaryote_promoter: "Transcription driven by DNA from 184 prokaryotic genomes in three hosts",
+  human_tx_s26_snp: "Transcriptional effects of fine-mapped complex-trait and eQTL variants.",
+  human_tx_s26_satmut: "Transcriptional effects of saturation mutagenesis across 128 elements.",
+  human_tx_a25: "Transcription driven by ENCODE cCREs in three human cell lines.",
+  human_tx_l25: "Transcriptional effects of psychiatric GWAS variants in neural progenitors.",
+  human_5utr: "Ribosome loading of native human 5' UTRs and their natural variants.",
+  human_splicing: "Exon inclusion of splice-site variants in five human cell lines.",
+  human_3utr: "Post-transcriptional effects of human 3' UTR variants across six cell lines.",
+  mouse_tx: "Activation and repression by mouse CRX-bound loci and motif perturbations.",
+  drosophila_enhancer: "Transcription driven by genome-tiling <em>Drosophila</em> fragments.",
+  yeast_promoter: "Transcription driven by native <em>S. cerevisiae</em> promoters across 18 bins.",
+  at_promoter_j21: "Transcription driven by native <em>Arabidopsis</em> promoters.",
+  sorghum_promoter: "Transcription driven by native sorghum promoters.",
+  maize_promoter: "Transcription driven by native maize promoters.",
+  at_enhancer: "Activity of accessible regions from <em>Arabidopsis</em>.",
+  sorghum_enhancer: "Activity of accessible regions from sorghum.",
+  tomato_enhancer: "Activity of accessible regions from tomato.",
+  maize_enhancer: "Activity of accessible regions from maize.",
+  at_promoter_v24_native: "Transcriptional effects of sequences flanking <em>Arabidopsis</em> core promoters.",
+  at_promoter_v24_gatc: "Transcriptional effects of GATC-motif mutations in <em>Arabidopsis</em>.",
+  ecoli_promoter_tss: "Transcription driven by candidate <em>E. coli</em> transcription start sites.",
+  ecoli_promoter_scanmut: "Transcriptional effects of scanning mutagenesis in <em>E. coli</em> promoters.",
+  prokaryote_promoter: "Transcription driven by DNA from 184 prokaryotic genomes in three hosts.",
+};
+
+const TRANSFER_SOURCE = {
+  human_tx_s26_satmut: "human_tx_s26_snp",
+  at_promoter_v24_gatc: "at_promoter_v24_native",
+  ecoli_promoter_scanmut: "ecoli_promoter_tss"
 };
 
 const BASELINE_ORDER = ["from_scratch_baseline", "mlm_baseline", "alphagenome"];
@@ -354,8 +358,8 @@ function showTip(task, event) {
     return;
   }
 
-  const transfer = TRANSFER_TASKS.has(task)
-    ? "<br>Transfer task, scored with the checkpoint selected on its source task." : "";
+  const transfer = TRANSFER_SOURCE[task] === undefined ? ""
+    : "<br>Transfer task, scored with the checkpoint selected on <code>" + TRANSFER_SOURCE[task] + "</code>.";
   const margin = 14;
   tip.innerHTML = note + transfer;
   tip.hidden = false;
@@ -382,8 +386,7 @@ function render() {
   shownTasks.forEach(function (task) {
     const marked = !state.metric.higherIsBetter && TRANSFER_TASKS.has(task);
     const sorted = state.sortColumn === task ? arrow : "";
-    headCells.push('<th data-task="' + task + '"><a href="' + TASK_DOC + '">'
-      + task + (marked ? "*" : "") + "</a>" + sorted + "</th>");
+    headCells.push('<th data-task="' + task + '">' + task + (marked ? "*" : "") + sorted + "</th>");
   });
 
   table.querySelector("thead").innerHTML = "<tr>" + headCells.join("") + "</tr>";
@@ -410,11 +413,7 @@ function render() {
 
 
   table.querySelectorAll("thead th[data-task]").forEach(function (cell) {
-    cell.addEventListener("click", function (event) {
-      if (event.target.tagName === "A") {
-        return;
-      }
-
+    cell.addEventListener("click", function () {
       state.sortColumn = cell.dataset.task;
       state.descending = state.sortColumn !== "model" && state.metric.higherIsBetter;
       render();
