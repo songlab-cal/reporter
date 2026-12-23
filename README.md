@@ -10,7 +10,7 @@ REPORTER is a benchmark of 22 transfer-learning tasks built from data sourced fr
 
 This repository contains the data pipeline, the training and evaluation protocol, and the adaptation protocols we used for the paper. Each implementation is our adapter for one model family: it loads the pinned checkpoint, tokenizes the input, extracts per-nucleotide embeddings and attaches LoRA parameters. Each model's config pins the exact checkpoint revision and records the precision the paper used. These adaptation protocols are our own and not the model authors' reference code.
 
-The paper is on [OpenReview](https://openreview.net/forum?id=q1gu1Lfrx0), and the assay tables, partition manifests and reference genomes are on Zenodo ([10.5281/zenodo.20944215](https://doi.org/10.5281/zenodo.20944215)).
+The paper is on [OpenReview](https://openreview.net/forum?id=q1gu1Lfrx0), and the assay tables, partition manifests and reference genomes are on Zenodo ([10.5281/zenodo.20944214](https://doi.org/10.5281/zenodo.20944214)).
 
 Please report problems in a [GitHub issue](https://github.com/songlab-cal/reporter/issues/new) with the task, model, command and error output.
 
@@ -111,7 +111,7 @@ The layout, the commands, which settings must not change and how to run the test
 
 ## Citation and license
 
-Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the dataset ([10.5281/zenodo.20944215](https://doi.org/10.5281/zenodo.20944215)), along with the original studies and models you use.
+Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the dataset ([10.5281/zenodo.20944214](https://doi.org/10.5281/zenodo.20944214)), along with the original studies and models you use.
 
 ```bibtex
 @inproceedings{albors2027reporter,
@@ -129,9 +129,8 @@ Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the data
                Moubarak, Michael and Sanno, Kohei and Ye, Chengzhong and Zhu, Kevin and Song, Yun S.},
   year      = {2026},
   publisher = {Zenodo},
-  version   = {1.0.0},
-  doi       = {10.5281/zenodo.20944215},
-  url       = {https://doi.org/10.5281/zenodo.20944215}
+  doi       = {10.5281/zenodo.20944214},
+  url       = {https://doi.org/10.5281/zenodo.20944214}
 }
 ``` Software metadata is in [CITATION.cff](CITATION.cff). REPORTER is [MIT-licensed](LICENSE), and bundled code is covered by the [third-party notices](licenses/README.md). Data and pretrained weights keep their providers' terms.
 
