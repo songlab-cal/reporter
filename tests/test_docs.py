@@ -4,7 +4,9 @@ carries no images or scheduler-specific material
 """
 
 import csv
+import math
 import re
+import statistics
 import subprocess
 from pathlib import Path
 
@@ -143,6 +145,62 @@ def test_nll_table_is_keyed_exactly_like_the_correlations():
     assert blank_cells == reference_blanks
 
 
+def test_conditions_recompose_the_published_cells():
+    """
+    Every per-condition value aggregates back to the cell the leaderboards publish
+
+    A condition table that drifted from the tables it expands would let the page show
+    numbers that contradict the row they sit under.
+    """
+
+    by_cell: dict[tuple[str, str], list[dict[str, str]]] = {}
+
+    with (ROOT / "leaderboards/subtasks.csv").open() as handle:
+        for row in csv.DictReader(handle):
+            by_cell.setdefault((row["model"], row["task"]), []).append(row)
+
+    assert by_cell, "subtasks.csv holds no rows"
+
+    published = {}
+
+    for name, key in [("global", "r_Global"), ("nll", "nll_per_read")]:
+        columns, rows = read_metric_csv(name)
+
+        for row in rows:
+            for task in columns:
+                if row[task] != "":
+                    published[(key, row["model"], task)] = float(row[task])
+
+    checked = 0
+
+    for (model, task), condition_rows in by_cell.items():
+        correlations = [row["r_Global"] for row in condition_rows]
+
+        if all(value != "" for value in correlations):
+            rebuilt = math.tanh(statistics.fmean(math.atanh(float(value)) for value in correlations))
+            assert rebuilt == pytest.approx(published[("r_Global", model, task)], abs=1e-9), (model, task)
+            checked += 1
+
+        losses = [float(row["nll_per_read"]) for row in condition_rows]
+        assert statistics.fmean(losses) == pytest.approx(published[("nll_per_read", model, task)], abs=1e-9), (
+            model, task)
+        checked += 1
+
+    assert checked > 700, checked
+
+
+def test_conditions_name_known_tasks_and_models():
+    """ A renamed task or model would leave condition columns the page cannot place """
+
+    columns, rows = read_metric_csv("global")
+    models = {row["model"] for row in rows}
+
+    with (ROOT / "leaderboards/subtasks.csv").open() as handle:
+        for row in csv.DictReader(handle):
+            assert row["task"] in columns, row["task"]
+            assert row["model"] in models, row["model"]
+
+
 def test_leaderboard_readme_cites_the_real_nll_extremes():
     """ The README names two tasks beside two NLL values; both pairs are in the table """
 
@@ -163,7 +221,7 @@ def test_page_fetch_paths_exist():
 
     page = (ROOT / "index.html").read_text()
     path_list = sorted(set(re.findall(r"\"(leaderboards/[\w./-]+\.csv)\"", page)))
-    assert len(path_list) == 6
+    assert len(path_list) == 7
 
     for target in path_list:
         assert (ROOT / target).exists(), f"index.html fetches a missing file: {target}"

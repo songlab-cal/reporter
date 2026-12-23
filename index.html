@@ -84,6 +84,17 @@ select, input[type="search"] {
   border: 1px solid var(--rule);
   border-radius: 4px;
 }
+thead th.tier {
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  padding-top: 0;
+}
+thead th.tier.open { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+thead th.tier.condition { font-variant-numeric: normal; }
+th.condition, td.condition { background: color-mix(in srgb, var(--rule) 18%, transparent); }
 .scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
 table { margin-inline: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
 th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
@@ -219,7 +230,10 @@ const METRICS = [
   {key: "nll_per_read", path: "leaderboards/nll.csv", label: "NLL per read", higherIsBetter: false}
 ];
 
+const CONDITION_METRICS = new Set(["r_Global", "nll_per_read"]);
+
 const state = {metric: METRICS[0], sortColumn: null, descending: true, rows: [], tasks: [], models: new Map(),
+  conditions: new Map(), conditionValues: new Map(), expanded: new Set(),
   clades: new Set(CLADES.map(function (clade) { return clade.key; }))};
 
 function hasValues(task) {
@@ -238,18 +252,20 @@ function visibleTasks() {
   return state.tasks.filter(function (task) { return shown.has(task) && hasValues(task); });
 }
 
-function bestModels(task) {
+function bestModels(valueOf) {
   const better = function (candidate, incumbent) {
     return state.metric.higherIsBetter ? candidate > incumbent : candidate < incumbent;
   };
   const winner = function (rowList) {
     let best = null;
+    let bestValue = null;
 
     rowList.forEach(function (row) {
-      const value = row[task];
+      const value = valueOf(row);
 
-      if (value !== "" && value !== undefined && (best === null || better(Number(value), Number(best[task])))) {
+      if (value !== "" && value !== undefined && (best === null || better(Number(value), bestValue))) {
         best = row;
+        bestValue = Number(value);
       }
     });
 
@@ -263,6 +279,24 @@ function bestModels(task) {
   if (glm) { marked.add(glm.model); }
 
   return marked;
+}
+
+function conditionsOf(task) {
+  return state.conditions.get(task) || [];
+}
+
+function tiered() {
+  return CONDITION_METRICS.has(state.metric.key);
+}
+
+function canExpand(task) {
+  return tiered() && conditionsOf(task).length > 1;
+}
+
+function conditionValue(model, task, condition) {
+  const entry = state.conditionValues.get(model + "|" + task + "|" + condition);
+
+  return entry === undefined ? "" : entry[state.metric.key];
 }
 
 function parseCsv(text) {
@@ -392,32 +426,82 @@ function render() {
   const table = document.getElementById("board");
   const arrow = state.descending ? " \u25be" : " \u25b4";
   const modelSorted = state.sortColumn === "model" ? arrow : "";
-  const headCells = ['<th class="model" data-task="model">Model' + modelSorted + "</th>"];
+  const twoTier = tiered();
   const shownTasks = visibleTasks();
+  const span = {};
   const bestByTask = {};
+  const bestByCondition = {};
 
-  shownTasks.forEach(function (task) { bestByTask[task] = bestModels(task); });
+  shownTasks.forEach(function (task) {
+    const open = state.expanded.has(task) && canExpand(task);
+    span[task] = open ? conditionsOf(task) : null;
+    bestByTask[task] = bestModels(function (row) { return row[task]; });
+
+    if (open) {
+      conditionsOf(task).forEach(function (condition) {
+        bestByCondition[task + "|" + condition] = bestModels(function (row) {
+          return conditionValue(row.model, task, condition);
+        });
+      });
+    }
+  });
+
+  const topCells = ['<th class="model" data-task="model"' + (twoTier ? ' rowspan="2"' : "") + ">Model"
+    + modelSorted + "</th>"];
+  const tierCells = [];
 
   shownTasks.forEach(function (task) {
     const marked = !state.metric.higherIsBetter && TRANSFER_TASKS.has(task);
     const sorted = state.sortColumn === task ? arrow : "";
-    headCells.push('<th data-task="' + task + '">' + task + (marked ? "*" : "") + sorted + "</th>");
+    const width = span[task] === null ? 1 : span[task].length;
+    topCells.push('<th data-task="' + task + '"' + (width > 1 ? ' colspan="' + width + '"' : "")
+      + ">" + task + (marked ? "*" : "") + sorted + "</th>");
+
+    if (!twoTier) {
+      return;
+    }
+
+    if (span[task] === null) {
+      const label = canExpand(task) ? conditionsOf(task).length + " conditions" : "one condition";
+      const open = canExpand(task) ? ' data-expand="' + task + '" class="tier open"' : ' class="tier"';
+      tierCells.push("<th" + open + ">" + label + "</th>");
+    } else {
+      span[task].forEach(function (condition) {
+        tierCells.push('<th data-expand="' + task + '" class="tier open condition">' + condition + "</th>");
+      });
+    }
   });
 
-  table.querySelector("thead").innerHTML = "<tr>" + headCells.join("") + "</tr>";
+  table.querySelector("thead").innerHTML = "<tr>" + topCells.join("") + "</tr>"
+    + (twoTier ? "<tr>" + tierCells.join("") + "</tr>" : "");
 
   const bodyRows = sortedRows().map(function (row) {
     const cells = ['<td class="model">' + modelCell(row.model) + "</td>"];
 
     shownTasks.forEach(function (task) {
-      const raw = row[task];
+      if (span[task] === null) {
+        const raw = row[task];
 
-      if (raw === "" || raw === undefined) {
-        cells.push("<td></td>");
-      } else {
-        const best = bestByTask[task].has(row.model) ? ' class="best"' : "";
-        cells.push("<td" + best + ' title="' + raw + '">' + formatValue(raw) + "</td>");
+        if (raw === "" || raw === undefined) {
+          cells.push("<td></td>");
+        } else {
+          const best = bestByTask[task].has(row.model) ? ' class="best"' : "";
+          cells.push("<td" + best + ' title="' + raw + '">' + formatValue(raw) + "</td>");
+        }
+
+        return;
       }
+
+      span[task].forEach(function (condition) {
+        const raw = conditionValue(row.model, task, condition);
+
+        if (raw === "" || raw === undefined) {
+          cells.push('<td class="condition"></td>');
+        } else {
+          const winner = bestByCondition[task + "|" + condition].has(row.model) ? " best" : "";
+          cells.push('<td class="condition' + winner + '" title="' + raw + '">' + formatValue(raw) + "</td>");
+        }
+      });
     });
 
     return "<tr>" + cells.join("") + "</tr>";
@@ -425,7 +509,6 @@ function render() {
 
   table.querySelector("tbody").innerHTML = bodyRows.join("");
   table.hidden = false;
-
 
   table.querySelectorAll("thead th[data-task]").forEach(function (cell) {
     cell.addEventListener("click", function () {
@@ -437,10 +520,48 @@ function render() {
     cell.addEventListener("mousemove", function (event) { showTip(cell.dataset.task, event); });
     cell.addEventListener("mouseleave", hideTip);
   });
+
+  table.querySelectorAll("thead th[data-expand]").forEach(function (cell) {
+    cell.addEventListener("click", function () {
+      const task = cell.dataset.expand;
+
+      if (state.expanded.has(task)) {
+        state.expanded.delete(task);
+      } else {
+        state.expanded.add(task);
+      }
+
+      render();
+    });
+  });
+}
+
+async function loadConditions() {
+  if (state.conditions.size > 0) {
+    return;
+  }
+
+  const rowList = await fetchCsv("leaderboards/subtasks.csv");
+
+  rowList.forEach(function (row) {
+    if (!state.conditions.has(row.task)) {
+      state.conditions.set(row.task, []);
+    }
+
+    const names = state.conditions.get(row.task);
+
+    if (!names.includes(row.condition)) {
+      names.push(row.condition);
+    }
+
+    state.conditionValues.set(row.model + "|" + row.task + "|" + row.condition,
+      {r_Global: row.r_Global, nll_per_read: row.nll_per_read});
+  });
 }
 
 async function loadMetric(metric) {
   state.metric = metric;
+  await loadConditions();
   state.rows = await fetchCsv(metric.path);
   state.tasks = Object.keys(state.rows[0]).filter(function (name) { return name !== "model"; });
   state.sortColumn = null;
