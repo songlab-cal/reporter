@@ -118,6 +118,8 @@ thead th {
   border-bottom: 2px solid var(--rule);
 }
 thead th[data-task]:not(.model) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+/* Expanded, a task name spans its conditions, so right alignment would park it over the last one. */
+thead th[colspan] { text-align: center; }
 th.model, td.model {
   position: sticky;
   left: 0;
