@@ -48,7 +48,7 @@ p { max-width: 62rem; margin-inline: auto; }
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem 2.25rem;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   margin: 0 0 1.5rem;
   padding: 1.5rem 0;
@@ -56,7 +56,15 @@ p { max-width: 62rem; margin-inline: auto; }
   border-bottom: 1px solid var(--rule);
 }
 .controls label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: center; }
-.clades { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; margin-top: 0.5rem; }
+.clades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.45rem;
+  min-height: 2.15rem;
+}
 .clades label {
   display: inline-flex;
   align-items: center;
@@ -68,7 +76,7 @@ p { max-width: 62rem; margin-inline: auto; }
   cursor: pointer;
 }
 select, input[type="search"] {
-  margin-top: 0.3rem;
+  margin-top: 0.45rem;
   padding: 0.4rem 0.5rem;
   font: inherit;
   color: var(--fg);
@@ -214,6 +222,10 @@ const METRICS = [
 const state = {metric: METRICS[0], sortColumn: null, descending: true, rows: [], tasks: [], models: new Map(),
   clades: new Set(CLADES.map(function (clade) { return clade.key; }))};
 
+function hasValues(task) {
+  return state.rows.some(function (row) { return row[task] !== "" && row[task] !== undefined; });
+}
+
 function visibleTasks() {
   const shown = new Set();
 
@@ -223,7 +235,7 @@ function visibleTasks() {
     }
   });
 
-  return state.tasks.filter(function (task) { return shown.has(task); });
+  return state.tasks.filter(function (task) { return shown.has(task) && hasValues(task); });
 }
 
 function bestModels(task) {
