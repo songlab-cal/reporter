@@ -43,7 +43,7 @@ a { color: var(--link); }
   .logo-dark { display: block; }
 }
 p { max-width: 62rem; margin-inline: auto; }
-.note { margin: 0.9rem auto 0; max-width: 60rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+.note { margin: 1.5rem auto; max-width: 46rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -171,10 +171,10 @@ td.best { font-weight: 700; }
   </div>
 </div>
 
-<p class="note">You can hover over a task to see what it measures, over a baseline to see what it is, and over a
-condition that is not self-explanatory to see how it was read. Click a task to sort the table by it, and click the
-condition count beneath a task to split that task into its conditions. Bold marks the best published value in a
-column, and the best value among the pretrained models when a baseline holds the overall best.</p>
+<p class="note">You can hover over a task to see what it measures, over a baseline to see what it is, and
+over a condition whose name does not explain itself. You can click a task to sort by it, or the condition count
+beneath it to split that task into conditions. Bold marks the best value in a column, and the best pretrained
+model where a baseline leads.</p>
 
 <div id="status">
   <p>The leaderboards are CSV files in <code>leaderboards/</code>:
