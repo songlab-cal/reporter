@@ -258,6 +258,29 @@ def test_page_describes_every_task_column():
     assert sorted(described) == sorted(columns), "the described tasks are not the leaderboard's columns"
 
 
+def test_page_describes_every_baseline_row():
+    """
+    Each baseline's model cell has the note its name shows on hover
+
+    A baseline is the reference every gain is measured against, so a renamed id would
+    otherwise leave the row that explains the comparison with nothing to say.
+    """
+
+    page = (ROOT / "index.html").read_text()
+    block = re.search(r"const MODEL_NOTES = \{(.*?)\n\};", page, re.DOTALL)
+    assert block, "index.html: no MODEL_NOTES definition"
+
+    described = re.findall(r"^  (\w+): \"", block.group(1), re.MULTILINE)
+    order = re.search(r"const BASELINE_ORDER = \[(.*?)\];", page)
+    assert order, "index.html: no BASELINE_ORDER definition"
+
+    baseline_list = re.findall(r"\"(\w+)\"", order.group(1))
+    model_list = [row["model_id"] for row in csv.DictReader((ROOT / "leaderboards/models.csv").open())]
+
+    assert sorted(described) == sorted(baseline_list), "the described models are not the pinned baselines"
+    assert set(described) <= set(model_list), "a described model is not in models.csv"
+
+
 def test_page_clades_partition_the_task_columns():
     """
     The page's clade checkboxes cover every task column exactly once

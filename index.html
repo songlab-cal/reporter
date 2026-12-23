@@ -213,10 +213,10 @@ const TASK_NOTES = {
   prokaryote_promoter: "Transcription driven by DNA from 184 prokaryotic genomes in three hosts.",
 };
 
-const TRANSFER_SOURCE = {
-  human_tx_s26_satmut: "human_tx_s26_snp",
-  at_promoter_v24_gatc: "at_promoter_v24_native",
-  ecoli_promoter_scanmut: "ecoli_promoter_tss"
+const MODEL_NOTES = {
+  from_scratch_baseline: "A convolutional network trained on the task's own sequences, with no pretraining. Every gain is measured against this model.",
+  mlm_baseline: "A masked language model pretrained on one reference genome, chosen per task to match the assayed species. Six checkpoints, ours, public on Hugging Face.",
+  alphagenome: "The AlphaGenome convolutional encoder, adapted with the same protocol as every backbone here. The full model is not evaluated.",
 };
 
 const BASELINE_ORDER = ["from_scratch_baseline", "mlm_baseline", "alphagenome"];
@@ -397,8 +397,7 @@ function modelCell(modelId) {
   return name;
 }
 
-function showTip(task, event) {
-  const note = TASK_NOTES[task];
+function showTip(note, event) {
   const tip = document.getElementById("tip");
 
   if (note === undefined) {
@@ -407,10 +406,8 @@ function showTip(task, event) {
     return;
   }
 
-  const transfer = TRANSFER_SOURCE[task] === undefined ? ""
-    : "<br>Transfer task, scored with the checkpoint selected on <code>" + TRANSFER_SOURCE[task] + "</code>.";
   const margin = 14;
-  tip.innerHTML = note + transfer;
+  tip.innerHTML = note;
   tip.hidden = false;
 
   const half = tip.offsetWidth / 2;
@@ -476,7 +473,7 @@ function render() {
     + (twoTier ? "<tr>" + tierCells.join("") + "</tr>" : "");
 
   const bodyRows = sortedRows().map(function (row) {
-    const cells = ['<td class="model">' + modelCell(row.model) + "</td>"];
+    const cells = ['<td class="model" data-model="' + row.model + '">' + modelCell(row.model) + "</td>"];
 
     shownTasks.forEach(function (task) {
       if (span[task] === null) {
@@ -510,6 +507,11 @@ function render() {
   table.querySelector("tbody").innerHTML = bodyRows.join("");
   table.hidden = false;
 
+  table.querySelectorAll("tbody td[data-model]").forEach(function (cell) {
+    cell.addEventListener("mousemove", function (event) { showTip(MODEL_NOTES[cell.dataset.model], event); });
+    cell.addEventListener("mouseleave", hideTip);
+  });
+
   table.querySelectorAll("thead th[data-task]").forEach(function (cell) {
     cell.addEventListener("click", function () {
       state.sortColumn = cell.dataset.task;
@@ -517,7 +519,7 @@ function render() {
       render();
     });
 
-    cell.addEventListener("mousemove", function (event) { showTip(cell.dataset.task, event); });
+    cell.addEventListener("mousemove", function (event) { showTip(TASK_NOTES[cell.dataset.task], event); });
     cell.addEventListener("mouseleave", hideTip);
   });
 
