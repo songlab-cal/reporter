@@ -390,3 +390,8 @@ prokaryote_promoter,ntv3_8m,0.4280406714408314,42,42,1,42,8f9839f20a508403e66a,c
 prokaryote_promoter,ntv3_100m,0.4177052485231467,42,42,1,42,9bbcb233e8fb329e293d,current,paper_figure2_20261114
 prokaryote_promoter,glm2_150m,0.7259521065940229,42,42,1,42,3094366e98a6f6f602d3,current,reporter_glm2_20261210
 prokaryote_promoter,glm2_650m,0.7421973668790421,42,42,1,42,b68017f87a987b41aafa,current,reporter_glm2_20261210
+maize_enhancer,gpn_brassicales,0.4639066265884538,42,42,1,42,74781e3cf3332604e23c,current,paper_figure2_20261114
+maize_promoter,gpn_brassicales,0.7133906460458586,42,42,1,42,3fa44757e4a2dac2a7e5,current,paper_figure2_20261114
+sorghum_enhancer,gpn_brassicales,0.5220074312097778,42,42,1,42,b32c9a8f4326f0e02010,current,paper_figure2_20261114
+sorghum_promoter,gpn_brassicales,0.6803042608427183,42,42,1,42,0b2151e8639ad07761fc,current,paper_figure2_20261114
+tomato_enhancer,gpn_brassicales,0.35679857300335016,42,42,1,42,8e5517fba86517c18035,current,paper_figure2_20261114

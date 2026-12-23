@@ -43,7 +43,7 @@ a { color: var(--link); }
   .logo-dark { display: block; }
 }
 p { max-width: 62rem; margin-inline: auto; }
-.note { color: var(--muted); font-size: 0.9rem; }
+.note { margin: 0.9rem auto 0; max-width: 60rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -78,13 +78,23 @@ p { max-width: 62rem; margin-inline: auto; }
 select, input[type="search"] {
   margin-top: 0.45rem;
   padding: 0.4rem 0.5rem;
+  min-width: 13rem;
   font: inherit;
   color: var(--fg);
   background: var(--bg);
   border: 1px solid var(--rule);
   border-radius: 4px;
 }
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.65rem;
+}
 thead th.tier {
+  text-align: center;
   font-size: 0.72rem;
   font-weight: 400;
   text-transform: none;
@@ -122,7 +132,7 @@ td.best { font-weight: 700; }
 .tip {
   position: fixed;
   z-index: 5;
-  max-width: 22rem;
+  width: 22rem;
   padding: 0.45rem 0.6rem;
   font-size: 0.85rem;
   line-height: 1.4;
@@ -158,6 +168,11 @@ td.best { font-weight: 700; }
     <input id="filter" type="search" placeholder="Name or ID" autocomplete="off">
   </div>
 </div>
+
+<p class="note">You can hover over a task to see what it measures, over a baseline to see what it is, and over a
+condition that is not self-explanatory to see how it was read. Click a task to sort the table by it, and click the
+condition count beneath a task to split that task into its conditions. Bold marks the best published value in a
+column, and the best value among the pretrained models when a baseline holds the overall best.</p>
 
 <div id="status">
   <p>The leaderboards are CSV files in <code>leaderboards/</code>:
@@ -213,9 +228,78 @@ const TASK_NOTES = {
   prokaryote_promoter: "Transcription driven by DNA from 184 prokaryotic genomes in three hosts.",
 };
 
+const CONDITION_NAMES = {
+  a549: "A549", gm12878: "GM12878", hct116: "HCT116", hela: "HeLa", hepg2: "HepG2", hmc3: "HMC3",
+  hmec: "HMEC", k562: "K562", mcf7: "MCF7", sknsh: "SK-N-SH", wtc11: "WTC11", npc: "Neural Progenitors",
+  "human_3utr|hek": "HEK293FT", "human_splicing|hek": "HEK293",
+  "human_5utr|ppl": "Ribosome Loading", "yeast_promoter|ppl": "Expression Bins",
+  developmental: "Developmental Genes", housekeeping: "Housekeeping Genes",
+  polylinker: "Polylinker", rhodopsin: "Rhodopsin Promoter",
+  cold: "Cold", dark: "Dark", light: "Light", warm: "Warm", protoplast: "Maize Protoplast",
+  maize_protoplast_35senh_dark: "Maize Protoplast, 35S Enhancer, Dark",
+  maize_protoplast_noenh_dark: "Maize Protoplast, No Enhancer, Dark",
+  tobacco_leaf_35senh_dark: "Tobacco Leaf, 35S Enhancer, Dark",
+  tobacco_leaf_35senh_light: "Tobacco Leaf, 35S Enhancer, Light",
+  tobacco_leaf_noenh_dark: "Tobacco Leaf, No Enhancer, Dark",
+  tobacco_leaf_noenh_light: "Tobacco Leaf, No Enhancer, Light",
+  "35s": "35S", ptrp1: "pTRP1",
+  at_35s_up: "<em>Arabidopsis</em>, 35S, Upstream", at_35s_down: "<em>Arabidopsis</em>, 35S, Downstream",
+  at_ptrp1_up: "<em>Arabidopsis</em>, pTRP1, Upstream", at_ptrp1_down: "<em>Arabidopsis</em>, pTRP1, Downstream",
+  at_ptrp1_down_5eu: "<em>Arabidopsis</em>, pTRP1, Downstream (5-EU RNA)",
+  at_ptrp1_down_total: "<em>Arabidopsis</em>, pTRP1, Downstream (Total RNA)",
+  nb_35s_up: "<em>N. benthamiana</em>, 35S, Upstream", nb_35s_down: "<em>N. benthamiana</em>, 35S, Downstream",
+  nb_ptrp1_up: "<em>N. benthamiana</em>, pTRP1, Upstream", nb_ptrp1_down: "<em>N. benthamiana</em>, pTRP1, Downstream",
+  sl_35s_up: "Tomato, 35S, Upstream", sl_35s_down: "Tomato, 35S, Downstream",
+  sl_ptrp1_up: "Tomato, pTRP1, Upstream", sl_ptrp1_down: "Tomato, pTRP1, Downstream",
+  zm_35s_up: "Maize, 35S, Upstream", zm_35s_down: "Maize, 35S, Downstream",
+  zm_ptrp1_up: "Maize, pTRP1, Upstream", zm_ptrp1_down: "Maize, pTRP1, Downstream",
+  bsub: "<em>B. subtilis</em>", ecoli: "<em>E. coli</em>", paer: "<em>P. aeruginosa</em>", lb: "LB",
+};
+
+const CONDITION_NOTES = {
+  npc: "Human neural progenitors, the one cell type of this assay.",
+  "human_5utr|ppl": "Counts across 14 polysome fractions, read as one ribosome-loading measurement.",
+  "yeast_promoter|ppl": "Counts across 18 fluorescence bins, read as one expression measurement.",
+  developmental: "STARR-seq activity measured against a developmental core promoter in S2 cells.",
+  housekeeping: "STARR-seq activity measured against a housekeeping core promoter in S2 cells.",
+  polylinker: "The element drives a bare polylinker rather than a promoter, in mouse retinal explants.",
+  rhodopsin: "The element drives the rhodopsin promoter, in mouse retinal explants.",
+  cold: "<em>N. benthamiana</em> leaves, cold.",
+  dark: "<em>N. benthamiana</em> leaves, dark.",
+  light: "<em>N. benthamiana</em> leaves, light.",
+  warm: "<em>N. benthamiana</em> leaves, warm.",
+  protoplast: "Maize protoplasts rather than tobacco leaves.",
+  "35s": "The CaMV 35S reporter backbone.",
+  ptrp1: "The pTRP1 reporter backbone.",
+  lb: "<em>E. coli</em> grown in lysogeny broth, the one condition of this assay.",
+  bsub: "The promoter library assayed in <em>B. subtilis</em>.",
+  ecoli: "The promoter library assayed in <em>E. coli</em>.",
+  paer: "The promoter library assayed in <em>P. aeruginosa</em>.",
+};
+
+// Voichek's readouts cross four assay species with two reporter backbones; the fragment itself comes
+// from upstream or downstream of an Arabidopsis gene.
+["at", "nb", "sl", "zm"].forEach(function (species) {
+  ["35s", "ptrp1"].forEach(function (backbone) {
+    ["up", "down"].forEach(function (origin) {
+      CONDITION_NOTES[species + "_" + backbone + "_" + origin] = "Fragment from "
+        + (origin === "up" ? "upstream" : "downstream") + " of an <em>Arabidopsis</em> gene, assayed with the "
+        + (backbone === "35s" ? "CaMV 35S" : "pTRP1") + " reporter backbone.";
+    });
+  });
+});
+
+function conditionLabel(task, condition) {
+  return CONDITION_NAMES[task + "|" + condition] || CONDITION_NAMES[condition] || condition;
+}
+
+function conditionNote(task, condition) {
+  return CONDITION_NOTES[task + "|" + condition] || CONDITION_NOTES[condition];
+}
+
 const MODEL_NOTES = {
-  from_scratch_baseline: "A convolutional network trained on the task's own sequences, with no pretraining. Every gain is measured against this model.",
-  mlm_baseline: "A masked language model pretrained on one reference genome, chosen per task to match the assayed species. Six checkpoints, ours, public on Hugging Face.",
+  from_scratch_baseline: "A convolutional network trained on the task's own sequences, with no pretraining.",
+  mlm_baseline: "A masked language model pretrained on a single reference genome: the human, mouse, fly and yeast genomes serve their own tasks, while the <em>Arabidopsis</em> and <em>E. coli</em> checkpoints serve every plant and prokaryotic task, so the maize, sorghum, tomato and prokaryote rows are themselves cross-species transfers.",
   alphagenome: "The AlphaGenome convolutional encoder, adapted with the same protocol as every backbone here. The full model is not evaluated.",
 };
 
@@ -425,6 +509,14 @@ function render() {
   const modelSorted = state.sortColumn === "model" ? arrow : "";
   const twoTier = tiered();
   const shownTasks = visibleTasks();
+  if (!shownTasks.length) {
+    table.hidden = true;
+    table.querySelector("thead").innerHTML = "";
+    table.querySelector("tbody").innerHTML = "";
+
+    return;
+  }
+
   const span = {};
   const bestByTask = {};
   const bestByCondition = {};
@@ -459,12 +551,13 @@ function render() {
     }
 
     if (span[task] === null) {
-      const label = canExpand(task) ? conditionsOf(task).length + " conditions" : "one condition";
+      const label = canExpand(task) ? conditionsOf(task).length + " conditions" : "1 condition";
       const open = canExpand(task) ? ' data-expand="' + task + '" class="tier open"' : ' class="tier"';
       tierCells.push("<th" + open + ">" + label + "</th>");
     } else {
       span[task].forEach(function (condition) {
-        tierCells.push('<th data-expand="' + task + '" class="tier open condition">' + condition + "</th>");
+        tierCells.push('<th data-expand="' + task + '" data-condition="' + condition
+          + '" class="tier open condition">' + conditionLabel(task, condition) + "</th>");
       });
     }
   });
@@ -535,6 +628,13 @@ function render() {
 
       render();
     });
+  });
+
+  table.querySelectorAll("thead th[data-condition]").forEach(function (cell) {
+    cell.addEventListener("mousemove", function (event) {
+      showTip(conditionNote(cell.dataset.expand, cell.dataset.condition), event);
+    });
+    cell.addEventListener("mouseleave", hideTip);
   });
 }
 

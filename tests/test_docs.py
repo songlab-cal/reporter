@@ -258,6 +258,31 @@ def test_page_describes_every_task_column():
     assert sorted(described) == sorted(columns), "the described tasks are not the leaderboard's columns"
 
 
+def test_page_names_every_condition():
+    """
+    Every condition the page can expand has a display name
+
+    Without one the header falls back to the raw key, so a condition renamed in the CSV
+    would quietly show as `at_ptrp1_down_5eu` instead of its label.
+    """
+
+    page = (ROOT / "index.html").read_text()
+    block = re.search(r"const CONDITION_NAMES = \{(.*?)\n\};", page, re.DOTALL)
+    assert block, "index.html: no CONDITION_NAMES definition"
+
+    named = set(re.findall(r'(?:^\s*|[{,]\s*)"?([\w|]+)"?:\s*"', block.group(1), re.MULTILINE))
+    published = set()
+
+    with (ROOT / "leaderboards/subtasks.csv").open() as handle:
+        for row in csv.DictReader(handle):
+            published.add((row["task"], row["condition"]))
+
+    missing = sorted({condition for task, condition in published
+        if condition not in named and f"{task}|{condition}" not in named})
+
+    assert not missing, f"conditions with no display name: {missing}"
+
+
 def test_page_describes_every_baseline_row():
     """
     Each baseline's model cell has the note its name shows on hover

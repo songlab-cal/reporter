@@ -25,6 +25,7 @@ compatible_backbones:
   alphagenome: transfer
   from_scratch_baseline: agnostic
   carbon_3b: agnostic
+  gpn_brassicales: native
   plantcad2_small: native
   plantcad2_medium: native
   plantcad2_large: native

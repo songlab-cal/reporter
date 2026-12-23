@@ -1,6 +1,6 @@
 # Leaderboards
 
-There are 391 model/task results from 501 runs, covering all 22 tasks and 27 models. The 385 results for the 25 models in Figure 2 and its supplementary expansion are the paper's final numbers, snapshotted on 2026-11-17 from dataset `ceca021e768b87c725652f95a2458804dd39f0191a0b94d952c0b17a77d032eb` (split seed 42), except for the 22 Carbon-8B and Evo 2-7B cells described below, which average a third training seed that finished after that snapshot. A blank cell has no published value, either because the model was not run on that task or because the task defines no such metric.
+There are 396 model/task results from 506 runs, covering all 22 tasks and 27 models. The 390 results for the 25 models in Figure 2 and its supplementary expansion are the paper's final numbers, snapshotted on 2026-11-17 from dataset `ceca021e768b87c725652f95a2458804dd39f0191a0b94d952c0b17a77d032eb` (split seed 42), except for the 22 Carbon-8B and Evo 2-7B cells described below, which average a third training seed that finished after that snapshot. A blank cell has no published value, either because the model was not run on that task or because the task defines no such metric.
 
 | File | Contents |
 | --- | --- |
