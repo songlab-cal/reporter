@@ -254,7 +254,7 @@ function bestModels(task) {
 }
 
 function parseCsv(text) {
-  const lineList = text.trim().split("\n");
+  const lineList = text.trim().split(/\r?\n/);
   const header = lineList[0].split(",");
 
   return lineList.slice(1).map(function (line) {
