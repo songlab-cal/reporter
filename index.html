@@ -312,7 +312,10 @@ function compareRows(a, b, column) {
 function sortedRows() {
   const column = state.sortColumn;
   const filter = document.getElementById("filter").value.trim().toLowerCase();
-  let rowList = state.rows;
+  const shown = visibleTasks();
+  let rowList = state.rows.filter(function (row) {
+    return shown.some(function (task) { return row[task] !== "" && row[task] !== undefined; });
+  });
 
   if (filter !== "") {
     rowList = rowList.filter(function (row) {
