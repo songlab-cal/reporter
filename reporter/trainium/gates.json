@@ -1,0 +1,1420 @@
+{
+  "alphagenome": {
+    "code_id": "c2f6b71de5edc45414a6fb219c80f1dacf4eecdba3e6b24143a4810c8efec0bc",
+    "component_bound": 0.01,
+    "component_checks": 70,
+    "component_worst_input_gradient": 5.2e-07,
+    "component_worst_output": 1.8e-07,
+    "component_worst_parameter_gradient": 3.15e-06,
+    "component_worst_relative_l2": 3.15e-06,
+    "components_replayed": 7,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.79,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.574,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00024677,
+    "gradient_worst_relative_l2": 2.157e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      37034.89453125,
+      37035.015625
+    ],
+    "passed_utc": "2026-12-22T07:33Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      41170.7265625,
+      9127.9150390625
+    ],
+    "trainable_tensors": 62,
+    "update_relative_l2": 0.00016342,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "argamba_dual": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.01,
+    "component_checks": 91,
+    "component_worst_input_gradient": 2.06e-06,
+    "component_worst_output": 3.92e-06,
+    "component_worst_parameter_gradient": 6.05e-06,
+    "component_worst_relative_l2": 6.05e-06,
+    "components_replayed": 9,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.43,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::pow.Scalar_out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 1.37,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 1.048e-05,
+    "gradient_worst_relative_l2": 1.435e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      59578.0703125,
+      59578.07421875
+    ],
+    "passed_utc": "2026-12-22T06:33Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      5968.50732421875,
+      82.94707489013672
+    ],
+    "trainable_tensors": 72,
+    "update_relative_l2": 0.00016213,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "bigamba_dual": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.01,
+    "component_checks": 169,
+    "component_worst_input_gradient": 1.98e-06,
+    "component_worst_output": 3.73e-06,
+    "component_worst_parameter_gradient": 6.65e-06,
+    "component_worst_relative_l2": 6.65e-06,
+    "components_replayed": 9,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.28,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::pow.Scalar_out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 1.605,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 1.566e-05,
+    "gradient_worst_relative_l2": 1.233e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      57085.01953125,
+      57085.01953125
+    ],
+    "passed_utc": "2026-12-22T06:39Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      3439.546142578125,
+      174.11492919921875
+    ],
+    "trainable_tensors": 136,
+    "update_relative_l2": 0.00013576,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "caduceus_ps": {
+    "arithmetic": "float32",
+    "code_id": "d5402176d7055c48236f12db95f11650371d8213c9036394fe7ed48a926ba06d",
+    "component_bound": 0.01,
+    "component_checks": 89,
+    "component_worst_input_gradient": 3.21e-06,
+    "component_worst_output": 3.59e-06,
+    "component_worst_parameter_gradient": 9.23e-06,
+    "component_worst_relative_l2": 9.23e-06,
+    "components_replayed": 5,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.34,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 2.002,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 1.624e-05,
+    "gradient_worst_relative_l2": 1.808e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      62496.88671875,
+      62496.89453125
+    ],
+    "passed_utc": "2026-12-22T12:47Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      6370.89013671875,
+      3684.318359375
+    ],
+    "trainable_tensors": 72,
+    "update_relative_l2": 5.768e-05,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "carbon_3b": {
+    "arithmetic": "bfloat16",
+    "code_id": "7020954c0185c5172bd90117ef67998124d32bc0c01e2c8f57e64961b5ef3761",
+    "component_bound": 0.05,
+    "component_checks": 10,
+    "component_worst_input_gradient": 1.4e-07,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 5e-07,
+    "component_worst_relative_l2": 5e-07,
+    "components_replayed": 1,
+    "components_skipped": 30,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 2.32,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 0.825,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 1.40061617,
+    "gradient_worst_relative_l2": 0.4377878,
+    "gradients_admitted_by_floor": 58,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      62343.98046875,
+      62306.84375
+    ],
+    "passed_utc": "2026-12-22T14:57Z",
+    "precision": "bfloat16",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      12232.75,
+      2434.36279296875
+    ],
+    "trainable_tensors": 128,
+    "update_relative_l2": 0.1100908,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "carbon_8b": {
+    "arithmetic": "bfloat16",
+    "code_id": "ea6efc08cc8952a0f28adba5d0768079cbfb6a14b652906fc7339228f17ebcce",
+    "component_bound": 0.05,
+    "component_checks": 10,
+    "component_worst_input_gradient": 6.5e-07,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 0.0,
+    "component_worst_relative_l2": 6.5e-07,
+    "components_replayed": 1,
+    "components_skipped": 32,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 48.07,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 1.156,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.93526852,
+    "gradient_worst_relative_l2": 1.00181556,
+    "gradients_admitted_by_floor": 67,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      55027.59375,
+      55063.45703125
+    ],
+    "passed_utc": "2026-12-22T19:16Z",
+    "precision": "bfloat16",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      132391.09375,
+      18305.02734375
+    ],
+    "trainable_tensors": 136,
+    "update_relative_l2": 0.17151302,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "dnabert2": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.01,
+    "component_checks": 142,
+    "component_worst_input_gradient": 8.31e-06,
+    "component_worst_output": 1.55e-06,
+    "component_worst_parameter_gradient": 4.18e-06,
+    "component_worst_relative_l2": 8.31e-06,
+    "components_replayed": 13,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 2.86,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::pow.Scalar_out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 2.151,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00032161,
+    "gradient_worst_relative_l2": 0.00024208,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      65290.1484375,
+      65290.14453125
+    ],
+    "passed_utc": "2026-12-22T06:29Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      4267.916015625,
+      506.67584228515625
+    ],
+    "trainable_tensors": 104,
+    "update_relative_l2": 0.00035098,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "evo2_1b": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 107,
+    "component_host_floor_worst": 0.20969112,
+    "component_worst_input_gradient": 0.04086189,
+    "component_worst_output": 0.00541814,
+    "component_worst_parameter_gradient": 0.06330148,
+    "component_worst_relative_l2": 0.06330148,
+    "components_admitted_by_floor": [
+      "backbone.blocks.0 gradient of mlp.l1.lora_B",
+      "backbone.blocks.0 gradient of mlp.l2.lora_B"
+    ],
+    "components_replayed": 14,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 5.75,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "fp8_statistics_bound": {
+      "backward": 0.487496,
+      "forward": 0.05
+    },
+    "fp8_statistics_gap": {
+      "backward": 0.231884,
+      "forward": 0.020402
+    },
+    "gradient_error_over_floor_worst": 0.955,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 6.26634264,
+    "gradient_worst_relative_l2": 0.24374801,
+    "gradients_admitted_by_floor": 42,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      59419.6015625,
+      59419.4296875
+    ],
+    "passed_utc": "2026-12-22T23:47Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      6261.45947265625,
+      3675.32666015625
+    ],
+    "trainable_tensors": 86,
+    "update_relative_l2": 0.26456003,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "evo2_7b": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 91,
+    "component_host_floor_worst": 0.05882113,
+    "component_worst_input_gradient": 0.00426653,
+    "component_worst_output": 0.01186501,
+    "component_worst_parameter_gradient": 0.00921835,
+    "component_worst_relative_l2": 0.01186501,
+    "components_admitted_by_floor": [],
+    "components_replayed": 12,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 4.49,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 8,
+    "gradient_error_over_floor_worst": 1.025,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.16751701,
+    "gradient_worst_relative_l2": 0.10879886,
+    "gradients_admitted_by_floor": 35,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      120258.75,
+      120258.75
+    ],
+    "passed_utc": "2026-12-23T01:25Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 2,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      9372.875,
+      2084.40380859375
+    ],
+    "trainable_tensors": 74,
+    "update_relative_l2": 0.1851121,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "evo2_7b_base": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 91,
+    "component_host_floor_worst": 0.2720331,
+    "component_worst_input_gradient": 0.02673208,
+    "component_worst_output": 0.03683982,
+    "component_worst_parameter_gradient": 0.11535662,
+    "component_worst_relative_l2": 0.11535662,
+    "components_admitted_by_floor": [
+      "backbone.blocks.0 gradient of mlp.l2.lora_B",
+      "backbone.blocks.0 gradient of mlp.l3.lora_B"
+    ],
+    "components_replayed": 12,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 61.59,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "fp8_statistics_bound": {
+      "backward": 0.132551,
+      "forward": 0.05
+    },
+    "fp8_statistics_gap": {
+      "backward": 0.096552,
+      "forward": 0.013316
+    },
+    "gradient_error_over_floor_worst": 0.434,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 4.14105701,
+    "gradient_worst_relative_l2": 0.0662753,
+    "gradients_admitted_by_floor": 22,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      61240.84375,
+      61240.80078125
+    ],
+    "passed_utc": "2026-12-23T00:53Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      5702.29345703125,
+      1566.874267578125
+    ],
+    "trainable_tensors": 74,
+    "update_relative_l2": 0.27529187,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "from_scratch_baseline": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.01,
+    "component_checks": 394,
+    "component_worst_input_gradient": 1.145e-05,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 8.108e-05,
+    "component_worst_relative_l2": 8.108e-05,
+    "components_replayed": 49,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.85,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 8,
+    "gradient_error_over_floor_worst": 0.998,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.01187759,
+    "gradient_worst_relative_l2": 0.01109532,
+    "gradients_admitted_by_floor": 2,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      50417.5625,
+      50417.578125
+    ],
+    "passed_utc": "2026-12-22T06:04Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      42756.296875,
+      11008.048828125
+    ],
+    "trainable_tensors": 297,
+    "update_relative_l2": 0.01688023,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "gpn_brassicales": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.05,
+    "component_checks": 160,
+    "component_worst_input_gradient": 0.00501122,
+    "component_worst_output": 0.00518196,
+    "component_worst_parameter_gradient": 0.01329008,
+    "component_worst_relative_l2": 0.01329008,
+    "components_replayed": 26,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.48,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.959,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.14333907,
+    "gradient_worst_relative_l2": 0.07489756,
+    "gradients_admitted_by_floor": 50,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      5699.64501953125,
+      5705.43505859375
+    ],
+    "passed_utc": "2026-12-22T06:21Z",
+    "precision": "bfloat16",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "at_promoter_j21",
+    "tiny_set_loss_first_min": [
+      125.73321533203125,
+      68.07477569580078
+    ],
+    "trainable_tensors": 108,
+    "update_relative_l2": 0.24385229,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "jepa_dnabert2": {
+    "arithmetic": "float32",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.01,
+    "component_checks": 142,
+    "component_host_floor_worst": 1.003e-05,
+    "component_worst_input_gradient": 3.43e-06,
+    "component_worst_output": 1.38e-06,
+    "component_worst_parameter_gradient": 3.22e-06,
+    "component_worst_relative_l2": 3.43e-06,
+    "components_admitted_by_floor": [],
+    "components_replayed": 13,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 2.81,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::pow.Scalar_out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.791,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.0001248,
+    "gradient_worst_relative_l2": 7.331e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      65558.1015625,
+      65558.1015625
+    ],
+    "passed_utc": "2026-12-23T02:20Z",
+    "precision": "float32",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      3029.20751953125,
+      434.15533447265625
+    ],
+    "trainable_tensors": 104,
+    "update_relative_l2": 7.642e-05,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "jepa_ntv3_100m": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 88,
+    "component_host_floor_worst": 0.02154725,
+    "component_worst_input_gradient": 0.01207304,
+    "component_worst_output": 0.0164454,
+    "component_worst_parameter_gradient": 0.01650265,
+    "component_worst_relative_l2": 0.01650265,
+    "components_admitted_by_floor": [],
+    "components_replayed": 7,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.62,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 0.472,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.89575458,
+    "gradient_worst_relative_l2": 0.02672181,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      58584.8515625,
+      58568.60546875
+    ],
+    "passed_utc": "2026-12-22T23:11Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      985.2283325195312,
+      116.50443267822266
+    ],
+    "trainable_tensors": 68,
+    "update_relative_l2": 0.06614775,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "marindna_m5_1": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.01,
+    "component_checks": 10,
+    "component_worst_input_gradient": 0.0,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 2.14e-06,
+    "component_worst_relative_l2": 2.14e-06,
+    "components_replayed": 1,
+    "components_skipped": 19,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.98,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 3.037,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 1.725e-05,
+    "gradient_worst_relative_l2": 3.185e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      60528.24609375,
+      60528.24609375
+    ],
+    "passed_utc": "2026-12-22T06:43Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      1854.33203125,
+      30.3371639251709
+    ],
+    "trainable_tensors": 84,
+    "update_relative_l2": 0.00012475,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "mlm_baseline_dm6": {
+    "arithmetic": "float32",
+    "code_id": "d5402176d7055c48236f12db95f11650371d8213c9036394fe7ed48a926ba06d",
+    "component_bound": 0.01,
+    "component_checks": 442,
+    "component_worst_input_gradient": 0.0001117,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 0.00073203,
+    "component_worst_relative_l2": 0.00073203,
+    "components_replayed": 73,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.95,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 3.484,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00571611,
+    "gradient_worst_relative_l2": 0.00302765,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      54246.171875,
+      54246.16796875
+    ],
+    "passed_utc": "2026-12-22T13:54Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "drosophila_enhancer",
+    "tiny_set_loss_first_min": [
+      985.35107421875,
+      73.78369140625
+    ],
+    "trainable_tensors": 296,
+    "update_relative_l2": 0.00225323,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "mlm_baseline_hg38": {
+    "arithmetic": "float32",
+    "code_id": "d5402176d7055c48236f12db95f11650371d8213c9036394fe7ed48a926ba06d",
+    "component_bound": 0.01,
+    "component_checks": 442,
+    "component_worst_input_gradient": 0.00014249,
+    "component_worst_output": 6.3e-07,
+    "component_worst_parameter_gradient": 0.00060105,
+    "component_worst_relative_l2": 0.00060105,
+    "components_replayed": 73,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 2.06,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.717,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00703713,
+    "gradient_worst_relative_l2": 0.00274618,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      465.1155090332031,
+      465.11529541015625
+    ],
+    "passed_utc": "2026-12-22T13:23Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "human_tx_a25",
+    "tiny_set_loss_first_min": [
+      52.62873077392578,
+      42.53180694580078
+    ],
+    "trainable_tensors": 296,
+    "update_relative_l2": 0.00645402,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "mlm_baseline_mg1655": {
+    "arithmetic": "float32",
+    "code_id": "d5402176d7055c48236f12db95f11650371d8213c9036394fe7ed48a926ba06d",
+    "component_bound": 0.01,
+    "component_checks": 442,
+    "component_worst_input_gradient": 0.0,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 8.3e-07,
+    "component_worst_relative_l2": 8.3e-07,
+    "components_replayed": 73,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 4.47,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.248,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00687002,
+    "gradient_worst_relative_l2": 1.691e-05,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      951.0123291015625,
+      951.0123291015625
+    ],
+    "passed_utc": "2026-12-22T14:25Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "ecoli_promoter_tss",
+    "tiny_set_loss_first_min": [
+      14.740312576293945,
+      0.2683611512184143
+    ],
+    "trainable_tensors": 296,
+    "update_relative_l2": 0.00049837,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "mlm_baseline_mm39": {
+    "arithmetic": "float32",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.01,
+    "component_checks": 442,
+    "component_host_floor_worst": 0.0012343,
+    "component_worst_input_gradient": 0.00029256,
+    "component_worst_output": 6.7e-07,
+    "component_worst_parameter_gradient": 0.00153694,
+    "component_worst_relative_l2": 0.00153694,
+    "components_admitted_by_floor": [],
+    "components_replayed": 73,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.73,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 2.824,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.01536532,
+    "gradient_worst_relative_l2": 0.00399259,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      61867.15625,
+      61867.19921875
+    ],
+    "passed_utc": "2026-12-23T02:31Z",
+    "precision": "float32",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      541.0059204101562,
+      72.44410705566406
+    ],
+    "trainable_tensors": 296,
+    "update_relative_l2": 0.00288865,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "mlm_baseline_scer": {
+    "arithmetic": "float32",
+    "code_id": "d5402176d7055c48236f12db95f11650371d8213c9036394fe7ed48a926ba06d",
+    "component_bound": 0.01,
+    "component_checks": 442,
+    "component_worst_input_gradient": 0.00042316,
+    "component_worst_output": 1.3e-07,
+    "component_worst_parameter_gradient": 0.00587509,
+    "component_worst_relative_l2": 0.00587509,
+    "components_replayed": 73,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.63,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 8.586,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00588414,
+    "gradient_worst_relative_l2": 0.00587584,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      2901.033203125,
+      2901.04931640625
+    ],
+    "passed_utc": "2026-12-22T14:08Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "yeast_promoter",
+    "tiny_set_loss_first_min": [
+      659.1956787109375,
+      278.7818298339844
+    ],
+    "trainable_tensors": 296,
+    "update_relative_l2": 0.00377075,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "mlm_baseline_tair10": {
+    "arithmetic": "float32",
+    "code_id": "d5402176d7055c48236f12db95f11650371d8213c9036394fe7ed48a926ba06d",
+    "component_bound": 0.01,
+    "component_checks": 442,
+    "component_worst_input_gradient": 0.00010281,
+    "component_worst_output": 0.0,
+    "component_worst_parameter_gradient": 0.00083819,
+    "component_worst_relative_l2": 0.00083819,
+    "components_replayed": 73,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.71,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.789,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 0.00955102,
+    "gradient_worst_relative_l2": 0.00452267,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      4197.1005859375,
+      4197.10107421875
+    ],
+    "passed_utc": "2026-12-22T13:39Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "at_promoter_j21",
+    "tiny_set_loss_first_min": [
+      21.36475944519043,
+      8.604792594909668
+    ],
+    "trainable_tensors": 296,
+    "update_relative_l2": 0.00197081,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "ntv3_100m": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 88,
+    "component_host_floor_worst": 0.02870597,
+    "component_worst_input_gradient": 0.01604548,
+    "component_worst_output": 0.01905186,
+    "component_worst_parameter_gradient": 0.02359151,
+    "component_worst_relative_l2": 0.02359151,
+    "components_admitted_by_floor": [],
+    "components_replayed": 7,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.6,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 0.84,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.03750692,
+    "gradient_worst_relative_l2": 0.02660535,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      61927.8828125,
+      61929.4140625
+    ],
+    "passed_utc": "2026-12-22T23:07Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      6547.66015625,
+      216.2731475830078
+    ],
+    "trainable_tensors": 68,
+    "update_relative_l2": 0.10602443,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "ntv3_650m": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 166,
+    "component_host_floor_worst": 0.03103204,
+    "component_worst_input_gradient": 0.01026362,
+    "component_worst_output": 0.01769206,
+    "component_worst_parameter_gradient": 0.02178738,
+    "component_worst_relative_l2": 0.02178738,
+    "components_admitted_by_floor": [],
+    "components_replayed": 13,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.03,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 0.661,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.05347835,
+    "gradient_worst_relative_l2": 0.02837076,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      247235.5,
+      245243.15625
+    ],
+    "passed_utc": "2026-12-22T23:18Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      7783.884765625,
+      1399.5682373046875
+    ],
+    "trainable_tensors": 128,
+    "update_relative_l2": 0.01300674,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "ntv3_650m_post": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 178,
+    "component_host_floor_worst": 0.02051915,
+    "component_worst_input_gradient": 0.00808639,
+    "component_worst_output": 0.01545494,
+    "component_worst_parameter_gradient": 0.01534193,
+    "component_worst_relative_l2": 0.01545494,
+    "components_admitted_by_floor": [],
+    "components_replayed": 13,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.57,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 0.625,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.08832215,
+    "gradient_worst_relative_l2": 0.02585732,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      60591.25,
+      60580.015625
+    ],
+    "passed_utc": "2026-12-22T23:25Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      2573.5400390625,
+      83.02640533447266
+    ],
+    "trainable_tensors": 128,
+    "update_relative_l2": 0.03370359,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "ntv3_8m": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 36,
+    "component_host_floor_worst": 0.0699949,
+    "component_worst_input_gradient": 0.03636644,
+    "component_worst_output": 0.03053983,
+    "component_worst_parameter_gradient": 0.03619115,
+    "component_worst_relative_l2": 0.03636644,
+    "components_admitted_by_floor": [],
+    "components_replayed": 3,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 0.28,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 1.836,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.06833118,
+    "gradient_worst_relative_l2": 0.1015026,
+    "gradients_admitted_by_floor": 9,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      305708.09375,
+      307763.8125
+    ],
+    "passed_utc": "2026-12-22T23:03Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      24055.076171875,
+      2565.808837890625
+    ],
+    "trainable_tensors": 28,
+    "update_relative_l2": 0.13972059,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "phylogpn": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.01,
+    "component_checks": 330,
+    "component_worst_input_gradient": 0.0,
+    "component_worst_output": 4.3e-07,
+    "component_worst_parameter_gradient": 2.19e-06,
+    "component_worst_relative_l2": 2.19e-06,
+    "components_replayed": 41,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 1.17,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.528,
+    "gradient_fixed_bound": 0.01,
+    "gradient_host_floor_worst": 1.764e-05,
+    "gradient_worst_relative_l2": 7.2e-06,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      60011.0234375,
+      60011.01953125
+    ],
+    "passed_utc": "2026-12-22T06:01Z",
+    "precision": "float32",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "mouse_tx",
+    "tiny_set_loss_first_min": [
+      3885.34033203125,
+      76.17536926269531
+    ],
+    "trainable_tensors": 248,
+    "update_relative_l2": 5.926e-05,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "plantcad2_large": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.05,
+    "component_checks": 585,
+    "component_worst_input_gradient": 0.0014185,
+    "component_worst_output": 0.00369249,
+    "component_worst_parameter_gradient": 0.00290065,
+    "component_worst_relative_l2": 0.00369249,
+    "components_replayed": 49,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 20.54,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 0.745,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.0793738,
+    "gradient_worst_relative_l2": 0.04508497,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      5096.44091796875,
+      5096.365234375
+    ],
+    "passed_utc": "2026-12-22T07:22Z",
+    "precision": "bfloat16",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 2,
+    "task": "at_promoter_j21",
+    "tiny_set_loss_first_min": [
+      187.26239013671875,
+      55.952842712402344
+    ],
+    "trainable_tensors": 392,
+    "update_relative_l2": 0.08497216,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "plantcad2_medium": {
+    "code_id": "87d196b317e73b8f583f954e515e7a3711e46bad931cb901f374ee48dbad1825",
+    "component_bound": 0.05,
+    "component_checks": 585,
+    "component_worst_input_gradient": 0.00137033,
+    "component_worst_output": 0.00257586,
+    "component_worst_parameter_gradient": 0.00285082,
+    "component_worst_relative_l2": 0.00285082,
+    "components_replayed": 49,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 17.16,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 2,
+    "gradient_error_over_floor_worst": 1.0,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.2926257,
+    "gradient_worst_relative_l2": 0.09634725,
+    "gradients_admitted_by_floor": 142,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      4364.0009765625,
+      4364.314453125
+    ],
+    "passed_utc": "2026-12-22T07:12Z",
+    "precision": "bfloat16",
+    "protocol": 2,
+    "resume_matched": true,
+    "rows_per_forward": 2,
+    "task": "at_promoter_j21",
+    "tiny_set_loss_first_min": [
+      94.66526794433594,
+      18.20888900756836
+    ],
+    "trainable_tensors": 392,
+    "update_relative_l2": 0.1501579,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "plantcad2_small": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 297,
+    "component_host_floor_worst": 0.04757468,
+    "component_worst_input_gradient": 0.00148765,
+    "component_worst_output": 0.00283292,
+    "component_worst_parameter_gradient": 0.00236399,
+    "component_worst_relative_l2": 0.00283292,
+    "components_admitted_by_floor": [],
+    "components_replayed": 25,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 11.12,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out",
+      "aten::xlogy.OutTensor"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.514,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.28332928,
+    "gradient_worst_relative_l2": 0.03539035,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      4157.2861328125,
+      4157.02783203125
+    ],
+    "passed_utc": "2026-12-23T02:15Z",
+    "precision": "bfloat16",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "at_promoter_j21",
+    "tiny_set_loss_first_min": [
+      142.84878540039062,
+      80.57689666748047
+    ],
+    "trainable_tensors": 200,
+    "update_relative_l2": 0.05955805,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  },
+  "specieslm_5prime": {
+    "arithmetic": "bfloat16",
+    "code_id": "6e57e9f6ea45e0e49e99a92c55fa56dc7a4485a81cd767eb25bbc7ee90becf35",
+    "component_bound": 0.05,
+    "component_checks": 82,
+    "component_host_floor_worst": 0.01282345,
+    "component_worst_input_gradient": 0.00198691,
+    "component_worst_output": 0.00046526,
+    "component_worst_parameter_gradient": 0.00160499,
+    "component_worst_relative_l2": 0.00198691,
+    "components_admitted_by_floor": [],
+    "components_replayed": 13,
+    "components_skipped": 0,
+    "dataset_id": "4db8f88372771d97a7c6e2553d282f8054593cba39596633ccd190cc827684a5",
+    "device_seconds_per_update": 6.83,
+    "fallback_ops": [
+      "aten::_to_copy",
+      "aten::argmax.out"
+    ],
+    "floor_draws": 4,
+    "gradient_error_over_floor_worst": 0.627,
+    "gradient_fixed_bound": 0.05,
+    "gradient_host_floor_worst": 0.04959339,
+    "gradient_worst_relative_l2": 0.01966019,
+    "gradients_admitted_by_floor": 0,
+    "instance": "trn2.48xlarge, one logical Neuron core (logical-core configuration 2)",
+    "loss_host_device": [
+      2981.220703125,
+      2981.319091796875
+    ],
+    "passed_utc": "2026-12-23T02:37Z",
+    "precision": "float32",
+    "protocol": 3,
+    "resume_matched": true,
+    "rows_per_forward": 4,
+    "task": "yeast_promoter",
+    "tiny_set_loss_first_min": [
+      836.25244140625,
+      536.7908325195312
+    ],
+    "trainable_tensors": 56,
+    "update_relative_l2": 0.05650226,
+    "versions": {
+      "torch": "2.12.1+cpu",
+      "torch_neuronx": "2.12.3.0.1636+5c472775.dev"
+    }
+  }
+}
