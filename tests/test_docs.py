@@ -258,6 +258,26 @@ def test_page_describes_every_task_column():
     assert sorted(described) == sorted(columns), "the described tasks are not the leaderboard's columns"
 
 
+def test_page_defines_both_schemes_for_every_colour():
+    """
+    Every colour the page declares carries a light and a dark value
+
+    The theme control switches `color-scheme`, so a colour written for one scheme
+    only would stay fixed in the other.
+    """
+
+    page = (ROOT / "index.html").read_text()
+    block = re.search(r":root \{(.*?)\n\}", page, re.DOTALL)
+    assert block, "index.html: no :root block"
+
+    declared = re.findall(r"^\s*(--[\w-]+):\s*(.+?);", block.group(1), re.MULTILINE)
+    assert declared, "index.html: :root declares no colours"
+
+    single = [name for name, value in declared if "light-dark(" not in value]
+
+    assert not single, f"colours with one scheme only: {single}"
+
+
 def test_page_names_every_condition():
     """
     Every condition the page can expand has a display name

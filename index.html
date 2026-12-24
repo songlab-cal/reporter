@@ -7,25 +7,17 @@
 <style>
 :root {
   color-scheme: light dark;
-  --bg: #ffffff;
-  --fg: #16191d;
-  --muted: #5c646e;
-  --rule: #d8dce1;
-  --head: #f4f6f8;
-  --hover: #eef5ff;
-  --link: #1a4fa0;
+  --bg: light-dark(#ffffff, #14171a);
+  --fg: light-dark(#16191d, #e6e9ec);
+  --muted: light-dark(#5c646e, #9aa3ad);
+  --rule: light-dark(#d8dce1, #2d3339);
+  --head: light-dark(#f4f6f8, #1c2024);
+  --hover: light-dark(#eef5ff, #202a38);
+  --link: light-dark(#1a4fa0, #7fb0ff);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14171a;
-    --fg: #e6e9ec;
-    --muted: #9aa3ad;
-    --rule: #2d3339;
-    --head: #1c2024;
-    --hover: #202a38;
-    --link: #7fb0ff;
-  }
-}
+/* The theme control sets data-theme; without it the browser's own setting decides. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -42,6 +34,10 @@ a { color: var(--link); }
   .logo-light { display: none; }
   .logo-dark { display: block; }
 }
+:root[data-theme="light"] .logo-light { display: block; }
+:root[data-theme="light"] .logo-dark { display: none; }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
 p { max-width: 62rem; margin-inline: auto; }
 .note { margin: 1.5rem auto; max-width: 46rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .controls {
@@ -104,11 +100,17 @@ thead th.tier {
   padding-top: 0;
 }
 thead th.tier.open { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+thead th.tier.open.condition { text-decoration: none; }
 thead th.tier.condition {
   font-variant-numeric: normal;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--fg);
+  /* The tier row drops its top padding to sit under the task name; a condition
+     header is the column's own heading, so it keeps the padding on both sides. */
+  padding: 0.4rem 0.6rem;
+  text-align: center;
+  vertical-align: middle;
 }
 th.condition, td.condition { background: color-mix(in srgb, var(--rule) 18%, transparent); }
 .scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
@@ -188,6 +190,14 @@ td.best { font-weight: 700; }
   <div>
     <label for="filter">Filter models</label>
     <input id="filter" type="search" placeholder="Name or ID" autocomplete="off">
+  </div>
+  <div>
+    <label for="theme">Theme</label>
+    <select id="theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
   </div>
 </div>
 
@@ -740,6 +750,50 @@ async function start() {
   document.getElementById("filter").addEventListener("input", render);
 }
 
+const THEME_KEY = "reporter-theme";
+
+function applyTheme(choice) {
+  const root = document.documentElement;
+
+  if (!root) {
+    return;
+  }
+
+  if (choice === "light" || choice === "dark") {
+    root.dataset.theme = choice;
+  } else {
+    delete root.dataset.theme;
+  }
+}
+
+function startTheme() {
+  const picker = document.getElementById("theme");
+  let stored = null;
+
+  try {
+    stored = localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    stored = null;
+  }
+
+  picker.value = stored === "light" || stored === "dark" ? stored : "system";
+  applyTheme(picker.value);
+
+  picker.addEventListener("change", function () {
+    applyTheme(picker.value);
+
+    try {
+      if (picker.value === "system") {
+        localStorage.removeItem(THEME_KEY);
+      } else {
+        localStorage.setItem(THEME_KEY, picker.value);
+      }
+    } catch (error) {
+      // A browser that refuses storage still switches for this visit.
+    }
+  });
+}
+
 function reportFailure(error) {
   const status = document.getElementById("status");
   status.hidden = false;
@@ -751,6 +805,7 @@ function reportFailure(error) {
   status.appendChild(line);
 }
 
+startTheme();
 start().catch(reportFailure);
 </script>
 
