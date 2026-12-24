@@ -215,7 +215,6 @@ model where a baseline leads.</p>
 <script>
 "use strict";
 
-const TRANSFER_TASKS = new Set(["human_tx_s26_satmut", "at_promoter_v24_gatc", "ecoli_promoter_scanmut"]);
 
 const CLADES = [
   {key: "mammal", label: "Human and mouse", tasks: ["human_tx_s26_snp", "human_tx_s26_satmut", "human_tx_a25",
@@ -565,11 +564,10 @@ function render() {
   const tierCells = [];
 
   shownTasks.forEach(function (task) {
-    const marked = !state.metric.higherIsBetter && TRANSFER_TASKS.has(task);
     const sorted = state.sortColumn === task ? arrow : "";
     const width = span[task] === null ? 1 : span[task].length;
     topCells.push('<th data-task="' + task + '"' + (width > 1 ? ' colspan="' + width + '"' : "")
-      + ">" + task + (marked ? "*" : "") + sorted + "</th>");
+      + ">" + task + sorted + "</th>");
 
     if (!twoTier) {
       return;
