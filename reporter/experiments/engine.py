@@ -63,6 +63,10 @@ def _restore_rng(state):
         torch.cuda.set_rng_state_all(state["cuda"])
 
 
+# Devices that may run NF4 adaptation. bitsandbytes needs CUDA; a Trainium session adds its own.
+QUANTIZED_DEVICES = {"cuda"}
+
+
 def build(spec):
     from reporter.models import HEAD_REGISTRY, backbone_for_alias
 
@@ -72,7 +76,7 @@ def build(spec):
     device = spec["execution"]["device"]
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
-    if protocol["quantize"] and device != "cuda":
+    if protocol["quantize"] and device not in QUANTIZED_DEVICES:
         raise ValueError("Quantized adaptation requires CUDA")
     if spec["execution"]["num_workers"] != 0:
         raise ValueError("Exact resume currently requires num_workers=0")
@@ -94,7 +98,8 @@ def build(spec):
     model = SequenceActivityModel(
         backbone.module, head, schema.kind, extract_hidden=backbone.hidden_states
     )
-    if protocol["quantize"]:
+    if protocol["quantize"] and device == "cuda":
+        # bitsandbytes placed the quantized backbone on the GPU when it loaded
         model.head.to(device)
     else:
         model.to(device)

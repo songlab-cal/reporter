@@ -86,6 +86,27 @@ def run_pair(task: str, model: str, *, configs: Path = Path("configs"), data_roo
         batch_size: str | int = "auto", smoke: bool = False, dry_run: bool = False) -> dict:
     """ Resolve, train, evaluate and transfer-score one pair; return its summary """
 
+    arguments = {"configs": configs, "data_root": data_root, "output": output, "seed": seed, "device": device,
+        "precision": precision, "batch_size": batch_size, "smoke": smoke, "dry_run": dry_run}
+
+    if device != "neuron" or dry_run:
+        return _run_pair(task, model, **arguments)
+
+    from reporter.trainium import session
+
+    alias = configured_model(Path(configs).resolve(), task, model)
+
+    if alias == SHARED_MLM_BASELINE:
+        # The adapter is chosen by the species-specific model the shared alias stands for
+        alias = read_yaml(Path(configs).resolve() / "tasks" / f"{task}.yaml")["species_specific_mlm_backbone"]
+
+    with session(alias):
+        return _run_pair(task, model, **arguments)
+
+
+def _run_pair(task: str, model: str, *, configs: Path, data_root: Path, output: Path, seed: int | None, device: str,
+        precision: str, batch_size: str | int, smoke: bool, dry_run: bool) -> dict:
+
     from reporter.experiments.engine import evaluate, train
     from reporter.experiments.transfer import evaluate_transfer, resolve_transfer
 
@@ -106,8 +127,8 @@ def run_pair(task: str, model: str, *, configs: Path = Path("configs"), data_roo
     device_name = select_device(device)
     chosen_precision = select_precision(precision, paper_precision, device_name)
 
-    if spec["protocol"]["quantize"] and device_name != "cuda":
-        raise RuntimeError(f"{model} uses 4-bit (NF4) LoRA, which needs a CUDA GPU")
+    if spec["protocol"]["quantize"] and device_name not in ("cuda", "neuron"):
+        raise RuntimeError(f"{model} uses 4-bit (NF4) LoRA, which needs a CUDA GPU or a Trainium adapter")
 
     spec["execution"] = {"device": device_name, "num_workers": 0, "precision": chosen_precision,
         "paper_precision": paper_precision}

@@ -208,7 +208,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--task", required=True, help="Task ID; see `reporter list tasks`")
     run.add_argument("--model", required=True, help="Model ID; see `reporter list models`")
     run.add_argument("--seed", type=_seed, help="Training seed (default: the paper's seed, 42)")
-    run.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu"])
+    run.add_argument("--device", default="auto", choices=["auto", "cuda", "cpu", "neuron"],
+        help="neuron runs on AWS Trainium through the adapters in reporter/trainium")
     run.add_argument("--precision", default="paper", choices=["paper", "float32", "bfloat16"],
         help="Default: the precision this model used in the paper")
     run.add_argument("--batch-size", type=_batch_size, default="auto",

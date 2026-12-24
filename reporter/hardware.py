@@ -27,7 +27,10 @@ PRECISIONS = ("float32", "bfloat16")
 def select_device(requested: str = "auto") -> str:
     """ Resolve `auto` to `cuda` when a GPU is visible, else `cpu` """
 
-    assert requested in {"auto", "cuda", "cpu"}, f"Unknown device {requested!r}; use auto, cuda or cpu"
+    assert requested in {"auto", "cuda", "cpu", "neuron"}, f"Unknown device {requested!r}; use auto, cuda, cpu or neuron"
+
+    if requested == "neuron":
+        return requested  # AWS Trainium; `reporter.trainium.session` checks the software stack when the run starts
 
     if requested == "auto":
         return "cuda" if torch.cuda.is_available() else "cpu"

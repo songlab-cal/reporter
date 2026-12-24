@@ -66,6 +66,9 @@ gpn = [
 where = ["."]
 include = ["reporter*"]
 
+[tool.setuptools.package-data]
+reporter = ["trainium/evo2/arc/*.yml", "trainium/**/*.md", "trainium/gates.json"]
+
 [project.scripts]
 reporter = "reporter.cli:main"
 
