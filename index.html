@@ -82,9 +82,10 @@ select, input[type="search"] {
   border-radius: 4px;
 }
 select {
-  width: 13rem;
+  /* Sized by its longest option rather than a guess, with room kept for the arrow. */
+  width: auto;
   appearance: none;
-  padding-right: 2rem;
+  padding-right: 1.75rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.7rem center;
