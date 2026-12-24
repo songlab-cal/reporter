@@ -86,6 +86,7 @@ select, input[type="search"] {
   border-radius: 4px;
 }
 select {
+  width: 13rem;
   appearance: none;
   padding-right: 2rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.4'/%3E%3C/svg%3E");
@@ -103,26 +104,42 @@ thead th.tier {
   padding-top: 0;
 }
 thead th.tier.open { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-thead th.tier.condition { font-variant-numeric: normal; }
+thead th.tier.condition {
+  font-variant-numeric: normal;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg);
+}
 th.condition, td.condition { background: color-mix(in srgb, var(--rule) 18%, transparent); }
 .scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
-table { margin-inline: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
-th, td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+table {
+  margin-inline: auto;
+  border: 1px solid var(--rule);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+}
+th, td {
+  padding: 0.4rem 0.6rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
 thead th {
   position: sticky;
   top: 0;
   background: var(--head);
   cursor: pointer;
   font-weight: 600;
-  vertical-align: bottom;
+  vertical-align: middle;
   border-bottom: 2px solid var(--rule);
 }
 thead th[data-task]:not(.model), thead th.tier.condition {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 thead th[data-task]:not(.model) { font-size: 0.8rem; }
-/* Expanded, a task name spans its conditions, so right alignment would park it over the last one. */
-thead th[colspan] { text-align: center; }
+thead th:not(.model) { text-align: center; }
 th.model, td.model {
   position: sticky;
   left: 0;
