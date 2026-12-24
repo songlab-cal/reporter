@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-REPORTER is a suite of 22 transfer-learning tasks built from data sourced from 14 published massively parallel reporter assay (MPRA) studies. It benchmarks how well pretrained genomic sequence models transfer to predicting the regulatory activity of DNA sequences from human, mouse, fly, yeast, plants and bacteria. You can browse the results at [songlab-cal.github.io/reporter](https://songlab-cal.github.io/reporter/).
+REPORTER is a benchmark of 22 transfer-learning tasks built from data sourced from 14 published massively parallel reporter assay (MPRA) studies. It measures how well pretrained genomic sequence models transfer to predicting the regulatory activity of DNA sequences from human, mouse, fly, yeast, plants and bacteria. You can browse the results at [songlab-cal.github.io/reporter](https://songlab-cal.github.io/reporter/).
 
 This repository contains the data pipeline, the training and evaluation protocol, and the adaptation protocols we used for the paper. Each implementation is our adapter for one model family: it loads the pinned checkpoint, tokenizes the input, extracts per-nucleotide embeddings and attaches LoRA parameters. Each model's config pins the exact checkpoint revision and records the precision the paper used. These adaptation protocols are our own and not the model authors' reference code.
 

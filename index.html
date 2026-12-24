@@ -90,28 +90,21 @@ select {
   background-position: right 0.7rem center;
   background-size: 0.65rem;
 }
+/* The condition count and the condition headers share the tier row, so they share its type:
+   the task headers' face, size, weight and colour, centred in the cell. */
 thead th.tier {
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--muted);
-  padding-top: 0;
-}
-thead th.tier.open { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
-thead th.tier.open.condition { text-decoration: none; }
-thead th.tier.condition {
-  font-variant-numeric: normal;
+  padding: 0.4rem 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8rem;
   font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--fg);
-  /* The tier row drops its top padding to sit under the task name; a condition
-     header is the column's own heading, so it keeps the padding on both sides. */
-  padding: 0.4rem 0.6rem;
   text-align: center;
   vertical-align: middle;
 }
+thead th.tier.open { cursor: pointer; }
+thead th.tier.condition { font-variant-numeric: normal; }
 th.condition, td.condition { background: color-mix(in srgb, var(--rule) 18%, transparent); }
 .scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
 table {
@@ -137,10 +130,10 @@ thead th {
   vertical-align: middle;
   border-bottom: 2px solid var(--rule);
 }
-thead th[data-task]:not(.model), thead th.tier.condition {
+thead th[data-task]:not(.model) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
 }
-thead th[data-task]:not(.model) { font-size: 0.8rem; }
 thead th:not(.model) { text-align: center; }
 th.model, td.model {
   position: sticky;
