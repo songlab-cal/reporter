@@ -359,3 +359,14 @@ def test_no_scheduler_specific_material():
         if path.suffix in {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".in", ".toml", ".cff"}
         and path.name != "test_docs.py" and pattern.search(path.read_text(errors="ignore"))]
     assert hit_list == []
+
+
+def test_theme_control_offers_light_and_dark_only():
+    page = (ROOT / "index.html").read_text()
+    block = re.search(r'<select id="theme">(.*?)</select>', page, re.DOTALL)
+
+    assert block, "the page has no theme control"
+    assert re.findall(r'value="([a-z]+)"', block.group(1)) == ["light", "dark"]
+    assert "prefers-color-scheme: dark" in page, "nothing reads the browser's own setting"
+    assert re.search(r"picker\.value = chosen \|\| systemTheme\(\)", page), \
+        "the control does not start from the browser's setting"

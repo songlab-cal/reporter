@@ -188,7 +188,6 @@ td.best { font-weight: 700; }
   <div>
     <label for="theme">Theme</label>
     <select id="theme">
-      <option value="system">System</option>
       <option value="light">Light</option>
       <option value="dark">Dark</option>
     </select>
@@ -758,6 +757,11 @@ function applyTheme(choice) {
   }
 }
 
+function systemTheme() {
+  const query = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+  return query && query.matches ? "dark" : "light";
+}
+
 function startTheme() {
   const picker = document.getElementById("theme");
   let stored = null;
@@ -768,18 +772,28 @@ function startTheme() {
     stored = null;
   }
 
-  picker.value = stored === "light" || stored === "dark" ? stored : "system";
-  applyTheme(picker.value);
+  // Until someone picks, the page follows the browser and the control shows what it chose.
+  const chosen = stored === "light" || stored === "dark" ? stored : null;
+  picker.value = chosen || systemTheme();
+  applyTheme(chosen);
+
+  const query = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+  if (query && !chosen) {
+    const follow = function () {
+      picker.value = systemTheme();
+    };
+
+    if (query.addEventListener) {
+      query.addEventListener("change", follow);
+    }
+  }
 
   picker.addEventListener("change", function () {
     applyTheme(picker.value);
 
     try {
-      if (picker.value === "system") {
-        localStorage.removeItem(THEME_KEY);
-      } else {
-        localStorage.setItem(THEME_KEY, picker.value);
-      }
+      localStorage.setItem(THEME_KEY, picker.value);
     } catch (error) {
       // A browser that refuses storage still switches for this visit.
     }
