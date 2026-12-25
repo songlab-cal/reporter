@@ -395,3 +395,4 @@ maize_promoter,gpn_brassicales,0.7133906460458586,42,42,1,42,3fa44757e4a2dac2a7e
 sorghum_enhancer,gpn_brassicales,0.5220074312097778,42,42,1,42,b32c9a8f4326f0e02010,current,paper_figure2_20261114
 sorghum_promoter,gpn_brassicales,0.6803042608427183,42,42,1,42,0b2151e8639ad07761fc,current,paper_figure2_20261114
 tomato_enhancer,gpn_brassicales,0.35679857300335016,42,42,1,42,8e5517fba86517c18035,current,paper_figure2_20261114
+drosophila_enhancer,dnabert2,0.7364018804397661,42,42,1,42,24a7d6319a8a449b13cd,current,reporter_dnabert2_fly_20261225

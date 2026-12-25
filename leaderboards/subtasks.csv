@@ -461,6 +461,8 @@ drosophila_enhancer,developmental,ntv3_650m_post,0.6953453865211061,0.0533917528
 drosophila_enhancer,housekeeping,ntv3_650m_post,0.850183291174901,0.032158880196541555,1
 drosophila_enhancer,developmental,marindna_m5_1,0.5705769026627248,0.0762232126527148,1
 drosophila_enhancer,housekeeping,marindna_m5_1,0.7587419425181192,0.057521247690465835,1
+drosophila_enhancer,developmental,dnabert2,0.615611608215225,0.07080490558810919,1
+drosophila_enhancer,housekeeping,dnabert2,0.8233844016698127,0.03890419610845501,1
 drosophila_enhancer,developmental,jepa_dnabert2,0.605028552492368,0.0726568701176336,1
 drosophila_enhancer,housekeeping,jepa_dnabert2,0.8150282208911208,0.04074006699477471,1
 drosophila_enhancer,developmental,jepa_ntv3_100m,0.45122490045203667,0.09659034304157557,1
