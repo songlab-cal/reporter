@@ -63,6 +63,22 @@ done
 
 Each `reporter run` is a single command, so the loop can be split across machines or handed to any job scheduler. Each model needs its runtime ([docs/models.md](models.md)). The paper trained every pair with seed 42, and AlphaGenome, the From-Scratch Baseline and the MLM baselines also with seed 43 (`--seed 43`). The leaderboards average those two seeds with a Fisher-z mean for the correlations and an arithmetic mean for NLL.
 
+## Model weights and the Hugging Face cache
+
+Every pretrained backbone is pulled from Hugging Face at a pinned commit the first time it runs,
+so a machine with no outbound network needs those repositories cached beforehand.
+
+Point the cache with `HF_HUB_CACHE`, not `HF_HOME`. In `huggingface_hub` 1.x, `HF_HUB_CACHE`
+overrides the cache that `HF_HOME` implies, and clusters commonly export it to a shared,
+read-only tree. A run against a cache that `HF_HOME` alone selected then fails with
+`LocalEntryNotFoundError`, or with a message about not reaching `huggingface.co`, naming files
+that are sitting in the directory you expected it to read.
+
+```bash
+export HF_HUB_CACHE=/your/cache/hub      # the directory holding models--<owner>--<name>
+export HF_HUB_OFFLINE=1                  # optional: fail fast instead of reaching out
+```
+
 ## Training recipe
 
 These settings live in [training.yaml](../configs/training.yaml), [experiment.yaml](../configs/experiment.yaml) and each model's `training_overrides`. The code rejects changes to the effective batch, the example budget and the recovery rule.
@@ -102,4 +118,4 @@ Smoke runs and runs at a precision other than the paper's get their own summary 
 
 ## Comparing with the paper
 
-The command `reporter results` lists your runs. The paper's values are in [leaderboards/](../leaderboards/), with one CSV per metric and one row per model. Retraining can differ slightly across GPUs and library versions.
+The command `reporter results` lists your runs. Published values are in [leaderboards/](../leaderboards/), with one CSV per metric and one row per model; [its README](../leaderboards/README.md) says which of them the paper reports. Retraining can differ slightly across GPUs and library versions.

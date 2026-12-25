@@ -427,7 +427,14 @@ async function fetchCsv(path) {
     throw new Error(path + " returned HTTP " + response.status);
   }
 
-  return parseCsv(await response.text());
+  const body = await response.text();
+
+  // A server that answers 200 with an error page would otherwise render as a table.
+  if (!/^[\w ().$+-]+(,[\w ().$+-]*)+\r?\n/.test(body)) {
+    throw new Error(path + " did not return CSV");
+  }
+
+  return parseCsv(body);
 }
 
 function formatValue(raw) {
@@ -805,10 +812,17 @@ function reportFailure(error) {
   status.hidden = false;
   document.getElementById("board").hidden = true;
 
-  const line = document.createElement("p");
-  line.className = "note";
+  // One message, replaced each time, rather than a paragraph per failed attempt.
+  let line = document.getElementById("failure");
+
+  if (!line) {
+    line = document.createElement("p");
+    line.id = "failure";
+    line.className = "note";
+    status.appendChild(line);
+  }
+
   line.textContent = "Could not load the tables: " + error.message;
-  status.appendChild(line);
 }
 
 startTheme();

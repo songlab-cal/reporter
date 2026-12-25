@@ -16,7 +16,7 @@ REPORTER benchmarks pretrained genomic sequence models on 22 transfer-learning t
 | `configs/backbones/<model>.yaml` | One model: pinned checkpoint, context, LoRA targets, paper precision and micro-batch |
 | `configs/tasks/<task>.yaml` | One task: assay schema and eligible models (`compatible_backbones`) |
 | `configs/training.yaml`, `experiment.yaml`, `dataset.yaml`, `sources.yaml` | Shared recipe, task list, split settings, pinned assay files |
-| `leaderboards/` | The paper's results as CSV |
+| `leaderboards/` | Published results as CSV; 390 of the 396 are the paper's |
 | `tests/` | pytest suite |
 
 ## Commands

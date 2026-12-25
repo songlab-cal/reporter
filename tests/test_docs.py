@@ -112,7 +112,11 @@ def test_models_csv_matches_the_readme_model_table():
 def test_leaderboard_csv_fields_need_no_quoting():
     """ The page splits CSV lines on commas, which is only sound if no field is quoted """
 
-    for path in sorted((ROOT / "leaderboards").glob("*.csv")):
+    path_list = sorted((ROOT / "leaderboards").rglob("*.csv"))
+
+    assert len(path_list) > len(list((ROOT / "leaderboards").glob("*.csv"))), "nested tables are not covered"
+
+    for path in path_list:
         for row in csv.reader(path.read_text().splitlines()):
             for field in row:
                 assert "," not in field and '"' not in field, f"{path.name}: {field}"
@@ -370,3 +374,16 @@ def test_theme_control_offers_light_and_dark_only():
     assert "prefers-color-scheme: dark" in page, "nothing reads the browser's own setting"
     assert re.search(r"picker\.value = chosen \|\| systemTheme\(\)", page), \
         "the control does not start from the browser's setting"
+
+
+def test_the_page_guard_accepts_every_published_table():
+    """ The page rejects a body whose first line is not a comma-separated header """
+
+    header = re.compile(r"^[\w ().$+-]+(,[\w ().$+-]*)+\r?\n")
+    page = (ROOT / "index.html").read_text()
+
+    assert r"^[\w ().$+-]+(,[\w ().$+-]*)+\r?\n" in page, "the page no longer guards on the header"
+    assert not header.match("<!DOCTYPE html>\n<html><body>404</body></html>\n")
+
+    for path in sorted((ROOT / "leaderboards").rglob("*.csv")):
+        assert header.match(path.read_text()), path.name
