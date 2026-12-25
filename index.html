@@ -13,6 +13,7 @@
   --rule: light-dark(#d8dce1, #2d3339);
   --head: light-dark(#f4f6f8, #1c2024);
   --hover: light-dark(#eef5ff, #202a38);
+  --head-hover: light-dark(#e3e9f0, #262d35);
   --link: light-dark(#1a4fa0, #7fb0ff);
 }
 /* The theme control sets data-theme; without it the browser's own setting decides. */
@@ -104,7 +105,9 @@ thead th.tier {
   text-align: center;
   vertical-align: middle;
 }
-thead th.tier.open { cursor: pointer; }
+/* Only the headers that do something answer the pointer, and they light up under it. */
+thead th.tier.open, thead th[data-task] { cursor: pointer; }
+thead th.tier.open:hover, thead th[data-task]:hover { background: var(--head-hover); }
 thead th.tier.condition { font-variant-numeric: normal; }
 th.condition, td.condition { background: color-mix(in srgb, var(--rule) 18%, transparent); }
 .scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
@@ -126,7 +129,6 @@ thead th {
   position: sticky;
   top: 0;
   background: var(--head);
-  cursor: pointer;
   font-weight: 600;
   vertical-align: middle;
   border-bottom: 2px solid var(--rule);
