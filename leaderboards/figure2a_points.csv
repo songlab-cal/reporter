@@ -396,3 +396,8 @@ sorghum_enhancer,gpn_brassicales,0.5220074312097778,42,42,1,42,b32c9a8f4326f0e02
 sorghum_promoter,gpn_brassicales,0.6803042608427183,42,42,1,42,0b2151e8639ad07761fc,current,paper_figure2_20261114
 tomato_enhancer,gpn_brassicales,0.35679857300335016,42,42,1,42,8e5517fba86517c18035,current,paper_figure2_20261114
 drosophila_enhancer,dnabert2,0.7364018804397661,42,42,1,42,24a7d6319a8a449b13cd,current,reporter_dnabert2_fly_20261225
+maize_promoter,jepa_dnabert2,0.6686388626770506,42,42,1,42,02af9772938f211a605a,current,reporter_jepa_plants_20261226
+maize_enhancer,jepa_dnabert2,0.41432601834915467,42,42,1,42,14835f828630128e367c,current,reporter_jepa_plants_20261226
+sorghum_promoter,jepa_dnabert2,0.6307807930283938,42,42,1,42,aade2b04c0056a89761d,current,reporter_jepa_plants_20261226
+sorghum_enhancer,jepa_dnabert2,0.45522698671342693,42,42,1,42,9f017110cb1dd9eb9177,current,reporter_jepa_plants_20261226
+tomato_enhancer,jepa_dnabert2,0.2859671399373144,42,42,1,42,f3a10d6994ce7f4fe6c7,current,reporter_jepa_plants_20261226

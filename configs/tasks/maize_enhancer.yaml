@@ -33,6 +33,7 @@ compatible_backbones:
   ntv3_650m: agnostic
   ntv3_8m: agnostic
   ntv3_100m: agnostic
+  jepa_dnabert2: transfer
   jepa_ntv3_100m: agnostic
   ntv3_650m_post: agnostic
   evo2_1b: agnostic
