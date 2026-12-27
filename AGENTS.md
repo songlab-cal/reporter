@@ -18,6 +18,7 @@ REPORTER benchmarks pretrained genomic sequence models on 22 transfer-learning t
 | `configs/training.yaml`, `experiment.yaml`, `dataset.yaml`, `sources.yaml` | Shared recipe, task list, split settings, pinned assay files |
 | `leaderboards/` | Published results as CSV; all 402 are the paper's |
 | `tests/` | pytest suite |
+| `CONTRIBUTING.md` | How to report a problem, add a model, and report results |
 
 ## Commands
 
