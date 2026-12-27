@@ -167,7 +167,8 @@ def test_conditions_recompose_the_published_cells():
 
     published = {}
 
-    for name, key in [("global", "r_Global"), ("nll", "nll_per_read")]:
+    for name, key in [("global", "r_Global"), ("variant", "r_Variant"), ("window", "r_MeanWindow"),
+            ("nll", "nll_per_read")]:
         columns, rows = read_metric_csv(name)
 
         for row in rows:
@@ -189,6 +190,16 @@ def test_conditions_recompose_the_published_cells():
         assert statistics.fmean(losses) == pytest.approx(published[("nll_per_read", model, task)], abs=1e-9), (
             model, task)
         checked += 1
+
+        for key in ("r_Variant", "r_MeanWindow"):
+            values = [row[key] for row in condition_rows if row[key] != ""]
+
+            if not values:
+                continue
+
+            rebuilt = math.tanh(statistics.fmean(math.atanh(float(value)) for value in values))
+            assert rebuilt == pytest.approx(published[(key, model, task)], abs=1e-6), (key, model, task)
+            checked += 1
 
     assert checked > 700, checked
 

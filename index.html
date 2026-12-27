@@ -351,7 +351,7 @@ const METRICS = [
   {key: "nll_per_read", path: "leaderboards/nll.csv", label: "NLL per read", higherIsBetter: false}
 ];
 
-const CONDITION_METRICS = new Set(["r_Global", "nll_per_read"]);
+const CONDITION_METRICS = new Set(["r_Global", "r_Variant", "r_MeanWindow", "nll_per_read"]);
 
 const state = {metric: METRICS[0], sortColumn: null, descending: true, rows: [], tasks: [], models: new Map(),
   conditions: new Map(), conditionValues: new Map(), expanded: new Set(),
@@ -410,8 +410,14 @@ function tiered() {
   return CONDITION_METRICS.has(state.metric.key);
 }
 
+function conditionsWithValues(task) {
+  return conditionsOf(task).filter(function (condition) {
+    return state.rows.some(function (row) { return conditionValue(row.model, task, condition) !== ""; });
+  });
+}
+
 function canExpand(task) {
-  return tiered() && conditionsOf(task).length > 1;
+  return tiered() && conditionsWithValues(task).length > 1;
 }
 
 function conditionValue(model, task, condition) {
@@ -567,7 +573,7 @@ function render() {
 
   shownTasks.forEach(function (task) {
     const open = state.expanded.has(task) && canExpand(task);
-    span[task] = open ? conditionsOf(task) : null;
+    span[task] = open ? conditionsWithValues(task) : null;
     bestByTask[task] = bestModels(function (row) { return row[task]; });
 
     if (open) {
@@ -595,7 +601,7 @@ function render() {
 
     if (span[task] === null) {
       const single = conditionsOf(task).length === 1 ? SINGLE_CONDITION_SITE[task] || "" : "";
-      const label = canExpand(task) ? conditionsOf(task).length + " conditions" : single;
+      const label = canExpand(task) ? conditionsWithValues(task).length + " conditions" : single;
       const open = canExpand(task) ? ' data-expand="' + task + '" class="tier open"' : ' class="tier"';
       tierCells.push("<th" + open + ' data-group="' + task + '">' + label + "</th>");
     } else {
@@ -731,7 +737,8 @@ async function loadConditions() {
     }
 
     state.conditionValues.set(row.model + "|" + row.task + "|" + row.condition,
-      {r_Global: row.r_Global, nll_per_read: row.nll_per_read});
+      {r_Global: row.r_Global, r_Variant: row.r_Variant, r_MeanWindow: row.r_MeanWindow,
+        nll_per_read: row.nll_per_read});
   });
 }
 
