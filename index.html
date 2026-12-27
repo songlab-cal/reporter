@@ -107,7 +107,7 @@ thead th.tier {
 }
 /* Only the headers that do something answer the pointer, and they light up under it. */
 thead th.tier.open, thead th[data-task] { cursor: pointer; }
-thead th.tier.open:hover, thead th[data-task]:hover { background: var(--head-hover); }
+thead th.grouped { background: var(--head-hover); }
 thead th.tier.condition { font-variant-numeric: normal; }
 th.condition, td.condition { background: color-mix(in srgb, var(--rule) 18%, transparent); }
 .scroll { overflow-x: auto; margin-top: 0.5rem; padding-bottom: 0.5rem; }
@@ -197,9 +197,10 @@ td.best { font-weight: 700; }
 </div>
 
 <p class="note">You can hover over a task to see what it measures, over a baseline to see what it is, and
-over a condition whose name does not explain itself. You can click a task to sort by it, or the condition count
-beneath it to split that task into conditions. Bold marks the best value in a column, and the best pretrained
-model where a baseline leads.</p>
+over a condition whose name does not explain itself. Under each task is either its condition count, which you can
+click to split the task into conditions, or, for a task with one condition, where the assay was run. You can click
+a task to sort by it. Bold marks the best value in a column, and the best pretrained model where a baseline
+leads.</p>
 
 <div id="status">
   <p>The leaderboards are CSV files in <code>leaderboards/</code>:
@@ -315,6 +316,19 @@ const CONDITION_NOTES = {
 function conditionLabel(task, condition) {
   return CONDITION_NAMES[task + "|" + condition] || CONDITION_NAMES[condition] || condition;
 }
+
+const SINGLE_CONDITION_SITE = {
+  ecoli_promoter_scanmut: "MG1655", ecoli_promoter_tss: "MG1655", human_5utr: "HEK293T",
+  human_tx_l25: "Neural Progenitors", yeast_promoter: "S. cerevisiae",
+};
+
+const SINGLE_CONDITION_NOTES = {
+  ecoli_promoter_scanmut: "Assayed in E. coli K-12 MG1655 grown in LB medium, with a barcoded sfGFP reporter.",
+  ecoli_promoter_tss: "Assayed in E. coli K-12 MG1655 grown in LB medium, with a barcoded sfGFP reporter.",
+  human_5utr: "The library was transfected into HEK293T cells, and ribosome loading was read out by polysome profiling.",
+  human_tx_l25: "Assayed in human neural progenitors, upstream of a minimal promoter and a barcoded reporter.",
+  yeast_promoter: "Assayed in S. cerevisiae carrying a YFP reporter normalised to constitutive RFP, sorted into eighteen fluorescence bins.",
+};
 
 function conditionNote(task, condition) {
   return CONDITION_NOTES[task + "|" + condition] || CONDITION_NOTES[condition];
@@ -572,21 +586,23 @@ function render() {
   shownTasks.forEach(function (task) {
     const sorted = state.sortColumn === task ? arrow : "";
     const width = span[task] === null ? 1 : span[task].length;
-    topCells.push('<th data-task="' + task + '"' + (width > 1 ? ' colspan="' + width + '"' : "")
-      + ">" + task + sorted + "</th>");
+    topCells.push('<th data-task="' + task + '" data-group="' + task + '"'
+      + (width > 1 ? ' colspan="' + width + '"' : "") + ">" + task + sorted + "</th>");
 
     if (!twoTier) {
       return;
     }
 
     if (span[task] === null) {
-      const label = canExpand(task) ? conditionsOf(task).length + " conditions" : "";
+      const single = conditionsOf(task).length === 1 ? SINGLE_CONDITION_SITE[task] || "" : "";
+      const label = canExpand(task) ? conditionsOf(task).length + " conditions" : single;
       const open = canExpand(task) ? ' data-expand="' + task + '" class="tier open"' : ' class="tier"';
-      tierCells.push("<th" + open + ">" + label + "</th>");
+      tierCells.push("<th" + open + ' data-group="' + task + '">' + label + "</th>");
     } else {
       span[task].forEach(function (condition) {
         tierCells.push('<th data-expand="' + task + '" data-condition="' + condition
-          + '" class="tier open condition">' + conditionLabel(task, condition) + "</th>");
+          + '" data-group="' + task + '" class="tier open condition">'
+          + conditionLabel(task, condition) + "</th>");
       });
     }
   });
@@ -644,6 +660,35 @@ function render() {
     cell.addEventListener("mousemove", function (event) { showTip(TASK_NOTES[cell.dataset.task], event); });
     cell.addEventListener("mouseleave", hideTip);
   });
+
+  table.querySelectorAll("thead th.tier:not(.open)[data-group]").forEach(function (cell) {
+    const note = SINGLE_CONDITION_NOTES[cell.dataset.group];
+
+    if (!note) {
+      return;
+    }
+
+    cell.addEventListener("mousemove", function (event) { showTip(note, event); });
+    cell.addEventListener("mouseleave", hideTip);
+  });
+
+  const head = table.querySelector("thead");
+
+  function markGroup(group) {
+    head.querySelectorAll("th.grouped").forEach(function (cell) { cell.classList.remove("grouped"); });
+
+    if (group) {
+      head.querySelectorAll('th[data-group="' + group + '"]').forEach(function (cell) {
+        cell.classList.add("grouped");
+      });
+    }
+  }
+
+  head.addEventListener("mouseover", function (event) {
+    const cell = event.target.closest("th");
+    markGroup(cell && cell.dataset ? cell.dataset.group : null);
+  });
+  head.addEventListener("mouseleave", function () { markGroup(null); });
 
   table.querySelectorAll("thead th[data-expand]").forEach(function (cell) {
     cell.addEventListener("click", function () {
