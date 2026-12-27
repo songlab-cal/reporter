@@ -26,4 +26,7 @@ authors:
 repository-code: "https://github.com/songlab-cal/reporter"
 url: "https://github.com/songlab-cal/reporter"
 license: MIT
-# Add a release version, date, and DOI when the source release is published.
+version: 1.0.0
+date-released: 2026-12-27
+# Concept DOI: always resolves to the newest archived version.
+doi: 10.5281/zenodo.25698830

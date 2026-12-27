@@ -111,7 +111,7 @@ The layout, the commands, which settings must not change and how to run the test
 
 ## Citation and license
 
-Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the dataset ([10.5281/zenodo.20944214](https://doi.org/10.5281/zenodo.20944214)), along with the original studies and models you use.
+Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0), the dataset ([10.5281/zenodo.20944214](https://doi.org/10.5281/zenodo.20944214)) and, if you use the code, its archive ([10.5281/zenodo.25698830](https://doi.org/10.5281/zenodo.25698830)), along with the original studies and models you use.
 
 ```bibtex
 @inproceedings{albors2027reporter,
@@ -131,6 +131,16 @@ Please cite the [paper](https://openreview.net/forum?id=q1gu1Lfrx0) and the data
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20944214},
   url       = {https://doi.org/10.5281/zenodo.20944214}
+}
+
+@software{albors2026reportersoftware,
+  title     = {{REPORTER}: sequence-to-function benchmarks for genomic foundation models},
+  author    = {Albors, Carlos and Cao, Yufan and Li, Jianan Canal and Zhou, Fanding and Lu, Stephen Zhewen and
+               Moubarak, Michael and Sanno, Kohei and Ye, Chengzhong and Zhu, Kevin and Song, Yun S.},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25698830},
+  url       = {https://doi.org/10.5281/zenodo.25698830}
 }
 ``` Software metadata is in [CITATION.cff](CITATION.cff). REPORTER is [MIT-licensed](LICENSE), and bundled code is covered by the [third-party notices](licenses/README.md). Data and pretrained weights keep their providers' terms.
 
